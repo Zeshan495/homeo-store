@@ -1908,6 +1908,11 @@
           '<div class="field"><span class="label">' + esc(t('theme')) + '</span><div class="row" role="group" aria-label="' + esc(t('theme')) + '">' + THEMES.map(function (x) { return '<button class="chip" type="button" data-theme-set="' + x.id + '" aria-pressed="' + (currentTheme() === x.id) + '">' + icon(x.ic, 'sm') + esc(t('theme_' + x.id)) + '</button>'; }).join('') + '</div></div>' +
           '<div class="field"><span class="label">' + esc(t('language')) + '</span><div class="row" role="group" aria-label="' + esc(t('language')) + '"><button class="chip" type="button" data-lang="en" aria-pressed="' + !isUr() + '"><span class="en">English</span></button><button class="chip" type="button" data-lang="ur" aria-pressed="' + isUr() + '"><span class="ur" lang="ur" style="line-height:1.6">اردو</span></button></div></div>' +
         '</div></section>' +
+      '<section class="panel section" id="st-update"><h2 style="margin-bottom:12px">' + esc(t('upd_title')) + '</h2>' +
+        '<div class="upd-head"><div><div class="upd-ver num">' + esc(t('upd_version', { v: (window.Updater && Updater.current) || window.APP_VERSION || '—' })) + '</div>' +
+        '<div class="muted small">' + esc(t('plat_' + ((window.Updater && Updater.platform()) || 'web'))) + '</div></div>' +
+        '<button class="btn" type="button" id="st-upd-check">' + icon('download', 'sm') + '<span>' + esc(t('upd_check')) + '</span></button></div>' +
+        '<div id="st-upd-status" class="upd-status" aria-live="polite"></div></section>' +
       '<section class="panel section"><h2 style="margin-bottom:12px">' + esc(t('s_data')) + '</h2>' +
         '<dl class="dl">' +
           '<dt>' + esc(t('deviceId')) + '</dt><dd class="num">' + esc(s.deviceId || '') + '</dd>' +
@@ -1935,6 +1940,75 @@
       b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); buildShell(); render(); });
     });
     root.addEventListener('click', function (e) { if (e.target.closest('[data-theme-set]')) setTimeout(function () { $$('[data-theme-set]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-theme-set') === currentTheme())); }); }, 0); });
+    /* ---- in-app updates ---- */
+    (function () {
+      var btn = $('#st-upd-check', root), box = $('#st-upd-status', root);
+      if (!btn || !window.Updater) { if (btn) btn.disabled = true; return; }
+      var info = null;
+      function msg(kind, text, extra) {
+        box.innerHTML = '<div class="upd-msg ' + kind + '">' + (kind === 'ok' ? icon('check', 'sm') : kind === 'err' ? icon('alert', 'sm') : '') + '<span>' + esc(text) + '</span></div>' + (extra || '');
+      }
+      function errText(e) {
+        var code = e && e.code, m = String((e && e.message) || e || '');
+        if (code === 'offline') return t('upd_offline');
+        if (code === 'rate') return t('upd_rate');
+        m = m.replace(/^Error invoking remote method '[^']+':\s*(Error:\s*)?/, '');
+        return t('upd_failed', { m: m || '—' });
+      }
+      function setBusy(b) { btn.disabled = b; }
+      btn.addEventListener('click', async function () {
+        setBusy(true); msg('info', t('upd_checking'));
+        try {
+          info = await Updater.check();
+        } catch (e) { setBusy(false); msg('err', errText(e)); return; }
+        setBusy(false);
+        if (info.noReleases) { msg('info', t('upd_noReleases')); return; }
+        if (info.platform === 'web') {
+          msg(info.available ? 'new' : 'ok', info.available ? t('upd_available', { v: info.latest }) : t('upd_latest'),
+            '<p class="muted small" style="margin:8px 0 10px">' + esc(t('upd_web')) + '</p><div class="row"><button class="btn primary" type="button" id="st-upd-reload">' + esc(t('upd_reload')) + '</button>' +
+            '<a class="btn ghost" href="' + esc(info.pageUrl) + '" target="_blank" rel="noopener">' + esc(t('upd_viewRelease')) + '</a></div>');
+          $('#st-upd-reload', root).addEventListener('click', function () { location.reload(); });
+          return;
+        }
+        if (!info.available) { msg('ok', t('upd_latest')); return; }
+        var notes = info.notes ? '<details class="upd-notes"><summary>' + esc(t('upd_notes')) + '</summary><pre>' + esc(info.notes) + '</pre></details>' : '';
+        msg('new', t('upd_available', { v: info.latest }),
+          '<p class="muted small" style="margin:6px 0 10px">' + esc(t('upd_dataSafe')) + ' <a href="#/sync">' + esc(t('openSync')) + '</a></p>' + notes +
+          '<div class="row" style="margin-top:10px">' +
+            (info.asset ? '<button class="btn primary" type="button" id="st-upd-go">' + icon('download', 'sm') + esc(t('upd_now')) + '</button>' : '') +
+            '<a class="btn ghost" href="' + esc(info.pageUrl) + '" target="_blank" rel="noopener">' + esc(t('upd_viewRelease')) + '</a></div>' +
+          (info.asset ? '' : '<p class="muted small" style="margin-top:8px">' + esc(t('upd_noAsset')) + '</p>') +
+          '<div class="upd-progress" hidden><div class="bar"><span></span></div><div class="small muted upd-ptext"></div></div>');
+        var go = $('#st-upd-go', root);
+        if (!go) return;
+        go.addEventListener('click', async function () {
+          var prog = $('.upd-progress', box), bar = $('.upd-progress .bar span', box), ptxt = $('.upd-ptext', box);
+          $$('.upd-msg.err', box).forEach(function (x) { x.remove(); });
+          go.disabled = true; btn.disabled = true; prog.hidden = false;
+          function onProgress(f, phase) {
+            if (phase === 'install') { bar.style.width = '100%'; ptxt.textContent = info.platform === 'android' ? t('upd_installerAndroid') : t('upd_installingDesktop'); return; }
+            if (typeof f === 'number') { bar.style.width = Math.round(f * 100) + '%'; ptxt.textContent = t('upd_downloading', { p: Math.round(f * 100) + '%' }); }
+            else { bar.parentNode.classList.add('indeterminate'); ptxt.textContent = t('upd_downloading', { p: '' }); }
+          }
+          onProgress(0, 'download');
+          try {
+            var r = await Updater.install(info, onProgress);
+            if (r && r.needsPermission) {
+              prog.hidden = true; go.disabled = false; btn.disabled = false;
+              var old = $('.upd-msg.perm', box); if (old) old.remove();
+              box.insertAdjacentHTML('afterbegin', '<div class="upd-msg perm">' + icon('alert', 'sm') + '<span>' + esc(t('upd_permAndroid')) + '</span></div>');
+              return;
+            }
+            var pm = $('.upd-msg.perm', box); if (pm) pm.remove();
+            if (r && r.installerOpened) { ptxt.textContent = t('upd_installerAndroid'); go.disabled = false; btn.disabled = false; return; }
+            if (r && r.restarting) { ptxt.textContent = t('upd_installingDesktop'); return; }
+          } catch (e) {
+            prog.hidden = true; go.disabled = false; btn.disabled = false;
+            box.insertAdjacentHTML('afterbegin', '<div class="upd-msg err">' + icon('alert', 'sm') + '<span>' + esc(errText(e)) + '</span></div>');
+          }
+        });
+      });
+    })();
     $('#st-erase', root).addEventListener('click', async function () {
       var ok = await confirmDialog({ title: t('eraseAll'), message: t('eraseMsg'), danger: true, typed: 'ERASE', confirmText: t('eraseAll') });
       if (!ok) return;

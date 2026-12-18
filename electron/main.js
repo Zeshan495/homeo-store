@@ -3,11 +3,15 @@
  * The port is FIXED on purpose: IndexedDB data belongs to the origin http://localhost:47811,
  * so changing the port would show an empty store. We never silently switch ports. */
 'use strict';
-const { app, BrowserWindow, Menu, shell, dialog, session, nativeTheme } = require('electron');
+const { app, BrowserWindow, Menu, shell, dialog, session, nativeTheme, ipcMain, net } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const http = require('http');
+const { spawn } = require('child_process');
 const staticServer = require('../server.js');
+const pkg = require('../package.json');
+const UPDATE_REPO = (pkg.homeostore && pkg.homeostore.updateRepo) || 'Zeshan495/homeo-store';
 
 const PORT = Number(process.env.HOMEOSTORE_PORT || staticServer.DEFAULT_PORT);
 const ORIGIN = 'http://localhost:' + PORT;
@@ -111,6 +115,109 @@ function setupPermissions() {
     return isOwnOrigin(requestingOrigin) && allowed.has(permission);
   });
 }
+
+/* ---------- in-app updates ----------
+ * Only assets of this repo's GitHub Releases are accepted. Windows: silent NSIS reinstall
+ * (keeps data in %APPDATA%), then the installer reopens the app. macOS: a helper script waits
+ * for the app to quit, swaps HomeoStore.app from the DMG and reopens it (data in
+ * ~/Library/Application Support is untouched). */
+const UPDATE_ASSETS = { win32: ['HomeoStore-Setup-x64.exe'], darwin: ['HomeoStore-arm64.dmg', 'HomeoStore-x64.dmg'] };
+let updating = false;
+
+function updateError(code, message) { const e = new Error(message || code); e.code = code; return e; }
+
+async function downloadTo(url, dest, expectedSize, onProgress) {
+  const res = await net.fetch(url, { redirect: 'follow', cache: 'no-store' });
+  if (!res.ok || !res.body) throw updateError('download', 'Download failed (HTTP ' + res.status + ')');
+  const total = Number(res.headers.get('content-length')) || expectedSize || 0;
+  const out = fs.createWriteStream(dest);
+  const reader = res.body.getReader();
+  let got = 0, lastSent = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      got += value.length;
+      if (!out.write(Buffer.from(value))) await new Promise((r) => out.once('drain', r));
+      const now = Date.now();
+      if (now - lastSent > 120) { lastSent = now; onProgress(total ? got / total : null); }
+    }
+  } finally {
+    await new Promise((r) => out.end(r));
+  }
+  if (expectedSize && got !== expectedSize) throw updateError('download', 'Download incomplete. Please try again.');
+  onProgress(1);
+  return dest;
+}
+
+function macAppBundle() {
+  // .../HomeoStore.app/Contents/MacOS/HomeoStore → .../HomeoStore.app
+  const p = path.resolve(path.dirname(process.execPath), '..', '..');
+  return /\.app$/i.test(p) ? p : null;
+}
+
+ipcMain.handle('homeostore:update-install', async (event, opts) => {
+  if (!isOwnOrigin(event.senderFrame ? event.senderFrame.url : event.sender.getURL())) throw updateError('denied');
+  if (updating) throw updateError('busy', 'An update is already in progress.');
+  const allowed = UPDATE_ASSETS[process.platform] || [];
+  const name = String(opts && opts.name || '');
+  const url = String(opts && opts.url || '');
+  const prefix = 'https://github.com/' + UPDATE_REPO + '/releases/download/';
+  if (!allowed.includes(name) || !url.startsWith(prefix) || !url.endsWith('/' + name) || /\.\.|[?#]/.test(url.slice(prefix.length))) {
+    throw updateError('denied', 'This update source is not allowed.');
+  }
+  if (!app.isPackaged) throw updateError('dev', 'Updates are installed only in the packaged app.');
+
+  let appBundle = null;
+  if (process.platform === 'darwin') {
+    appBundle = macAppBundle();
+    if (!appBundle || appBundle.startsWith('/Volumes/')) throw updateError('location', 'Move HomeoStore to the Applications folder first, then update.');
+    try { fs.accessSync(path.dirname(appBundle), fs.constants.W_OK); } catch (e) { throw updateError('location', 'HomeoStore cannot replace itself in ' + path.dirname(appBundle) + '. Use the terminal installer instead.'); }
+  }
+
+  updating = true;
+  const send = (fraction, phase) => { try { event.sender.send('homeostore:update-progress', { fraction, phase }); } catch (e) { /* window gone */ } };
+  try {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'homeostore-update-'));
+    const file = path.join(dir, name);
+    send(0, 'download');
+    await downloadTo(url, file, Number(opts.size) || 0, (f) => send(f, 'download'));
+    send(1, 'install');
+
+    if (process.platform === 'win32') {
+      // --updated: keep settings; --force-run: start the app again after the silent install.
+      const child = spawn(file, ['/S', '--updated', '--force-run'], { detached: true, stdio: 'ignore', windowsHide: true });
+      child.unref();
+    } else {
+      const script = path.join(dir, 'apply-update.sh');
+      fs.writeFileSync(script, [
+        '#!/bin/bash',
+        'PID="$1"; DMG="$2"; APP="$3"',
+        'for i in $(seq 1 150); do kill -0 "$PID" 2>/dev/null || break; sleep 0.2; done',
+        'MNT="$(mktemp -d /tmp/homeostore-mnt.XXXXXX)"',
+        'if hdiutil attach "$DMG" -nobrowse -quiet -mountpoint "$MNT"; then',
+        '  SRC="$(find "$MNT" -maxdepth 1 -name "*.app" | head -1)"',
+        '  if [ -n "$SRC" ]; then',
+        '    rm -rf "$APP.old"',
+        '    if mv "$APP" "$APP.old" && cp -R "$SRC" "$APP"; then rm -rf "$APP.old"; else rm -rf "$APP"; mv "$APP.old" "$APP"; fi',
+        '  fi',
+        '  hdiutil detach "$MNT" -quiet || hdiutil detach "$MNT" -force -quiet',
+        'fi',
+        'xattr -dr com.apple.quarantine "$APP" 2>/dev/null',
+        'open "$APP"',
+        'rm -rf "$(dirname "$DMG")"',
+        ''
+      ].join('\n'), { mode: 0o755 });
+      const child = spawn('/bin/bash', [script, String(process.pid), file, appBundle], { detached: true, stdio: 'ignore' });
+      child.unref();
+    }
+    setTimeout(() => app.quit(), 600);
+    return { restarting: true };
+  } catch (err) {
+    updating = false;
+    throw err;
+  }
+});
 
 /* ---------- menu ---------- */
 function buildMenu() {

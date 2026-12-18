@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Local (in-app) plugins must be registered before super.onCreate().
         registerPlugin(HomeoPrintPlugin.class);
+        registerPlugin(HomeoUpdatePlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

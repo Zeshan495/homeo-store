@@ -742,3 +742,25 @@ html[data-theme="dark"] .inv-preview { box-shadow: 0 0 0 4px var(--surface-3); }
 .potency.form-chip { border-style: dashed; font-style: italic; }
 /* Nastaliq ascenders need room: keep the Urdu remedy name from touching the English name above */
 .remedy-row .ur.flow { line-height: 2.4; padding-top: 6px; }
+
+/* in-app updates (Settings) */
+.upd-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.upd-ver { font-weight: 650; font-size: 1.05em; }
+.upd-status:empty { display: none; }
+.upd-status { margin-top: 14px; }
+.upd-msg { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); margin-bottom: 6px; }
+.upd-msg.ok { background: var(--ok-soft); }
+.upd-msg.ok svg.i { color: var(--ok); }
+.upd-msg.new { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.upd-msg.err { background: var(--danger-soft); }
+.upd-msg.err svg.i { color: var(--danger); }
+.upd-notes { margin-top: 6px; }
+.upd-notes summary { cursor: pointer; color: var(--ink-2); font-size: .92em; }
+.upd-notes pre { white-space: pre-wrap; font: inherit; font-size: .88em; color: var(--ink-2); background: var(--surface-2); border-radius: var(--r-sm); padding: 10px 12px; margin-top: 6px; max-height: 220px; overflow: auto; }
+.upd-progress { margin-top: 12px; }
+.upd-progress .bar { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.upd-progress .bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width .2s var(--ease); }
+.upd-progress .bar.indeterminate span { width: 35% !important; animation: upd-slide 1.2s ease-in-out infinite; }
+@keyframes upd-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .upd-progress .bar.indeterminate span { animation: none; width: 100% !important; opacity: .5; } }
+.upd-ptext { margin-top: 6px; }

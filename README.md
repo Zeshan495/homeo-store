@@ -108,6 +108,19 @@ curl -fsSL https://raw.githubusercontent.com/Zeshan495/homeo-store/main/scripts/
 ```
 or manually: `adb install -r HomeoStore-android.apk` (`-r` updates and keeps data).
 
+### 🔄 Updating
+
+Open **Settings → App updates → Check for updates**. If a newer release exists, tap **Update now**:
+
+| App | What happens |
+|---|---|
+| Windows | Downloads the new installer, installs it silently, and reopens HomeoStore |
+| macOS | Downloads the DMG for your Mac's chip, replaces the app in Applications, and reopens it |
+| Android | Downloads the new APK and opens Android's **Update** screen (the first time, allow "Install unknown apps" for HomeoStore) |
+| Web version | Reload the page (GitHub Pages) or `git pull` (running from source) |
+
+**Your store data is always kept.** Updates only replace the app, never the database. Re-running the terminal installer also updates.
+
 ### ⚠️ First-launch warnings (unsigned apps)
 
 The apps aren't code-signed (that needs paid certificates), so your system asks once:

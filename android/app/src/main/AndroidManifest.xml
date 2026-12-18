@@ -43,6 +43,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Saving backups to Documents/HomeoStore on Android 8-9 (not needed on 10+). -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- In-app updates: lets HomeoStore open the system installer for a newer APK from its GitHub Releases. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 </manifest>

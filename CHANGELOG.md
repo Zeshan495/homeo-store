@@ -2,6 +2,13 @@
 
 All notable changes to HomeoStore. Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- **Settings → App updates**: check GitHub Releases and update in place on Windows, macOS and Android (data is kept).
+- Dashboard shows the full store name above today's sales.
+- Soft, closable dashboard note until the first backup.
+
 ## [1.0.0] — 2026-12-18
 
 ### Added
