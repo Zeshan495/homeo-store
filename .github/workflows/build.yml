@@ -73,12 +73,23 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
-      - name: Install Android SDK platform 37 (runner has the SDK preinstalled)
+      - name: Prepare Android SDK
+        shell: bash
         run: |
-          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" --install "platforms;android-37" "platform-tools"
-          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          set +e +o pipefail
+          echo "ANDROID_HOME=$ANDROID_HOME  ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -r | head -1)
+          echo "sdkmanager: ${SDKM:-not found}"
+          ls "$SDK/platforms" 2>/dev/null
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null 2>&1
+            PKG=$("$SDKM" --list 2>/dev/null | grep -oE 'platforms;android-37[^ |]*' | head -1)
+            echo "Installing: ${PKG:-none found, Gradle will download it}"
+            [ -n "$PKG" ] && "$SDKM" --install "$PKG" "platform-tools"
+          fi
+          echo "sdk.dir=$SDK" > android/local.properties
+          exit 0
       - run: npm ci
       - name: Copy web app into the Android project
         run: npx cap sync android
