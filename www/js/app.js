@@ -590,7 +590,7 @@
       '<section class="hero">' +
         '<div class="hero-main">' +
           '<svg class="sprig" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 190C70 130 110 85 185 15"/><path d="M62 140c-32-6-46-26-44-50 24 0 40 20 44 50z"/><path d="M88 110c-12-26-6-48 12-62 12 20 10 42-12 62z"/><path d="M104 92c26-10 48-4 60 14-20 10-42 8-60-14z"/><path d="M134 58c-2-20 8-36 26-44 6 18-2 34-26 44z"/><path d="M46 160c22 8 42 4 56-12-20-12-42-8-56 12z"/></svg>' +
-          '<div><div class="date">' + esc(greet) + (isUr() ? '، ' : ', ') + esc(fmtDate(Date.now())) + '</div>' +
+          '<div><div class="store-name" dir="auto">' + esc(s.storeName || 'HomeoStore') + '</div><div class="date">' + esc(greet) + (isUr() ? '، ' : ', ') + esc(fmtDate(Date.now())) + '</div>' +
           '<div class="big">' + money(todaySales) + '</div>' +
           '<div class="lbl">' + esc(t('todaySalesCount', { n: todayInv.length })) + '</div></div>' +
           '<div class="hero-actions">' +
