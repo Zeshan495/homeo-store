@@ -117,7 +117,7 @@ Open **Settings → App updates → Check for updates**. If a newer release exis
 | Windows | Downloads the new installer, installs it silently, and reopens HomeoStore |
 | macOS | Downloads the DMG for your Mac's chip, replaces the app in Applications, and reopens it |
 | Android | Downloads the new APK and opens Android's **Update** screen (the first time, allow "Install unknown apps" for HomeoStore) |
-| Web version | Reload the page (GitHub Pages) or `git pull` (running from source) |
+| Running from source | `git pull`, then reload the page |
 
 **Your store data is always kept.** Updates only replace the app, never the database. Re-running the terminal installer also updates.
 
@@ -290,11 +290,6 @@ Add repository secrets (**Settings → Secrets and variables → Actions**): `AN
 **Keep the keystore safe and never commit it.** Note: switching from the debug key to your own key means phones must uninstall the old app once (export a backup first).
 </details>
 
-<details>
-<summary><b>🌐 Optional: web version on GitHub Pages</b></summary>
-
-Settings → Pages → Source: **GitHub Actions**. The *Deploy web version* workflow publishes `www/`. Data is stored separately in each visitor's browser. (Pages on a private repo needs a paid GitHub plan.)
-</details>
 
 ## 📁 Project structure
 
@@ -306,7 +301,7 @@ server.js            zero-dependency localhost server  (npm start → 127.0.0.1:
 electron/            desktop shell (Windows / macOS)
 android/             Capacitor Android project
 scripts/             install-mac.sh · install-windows.ps1 · install-android.sh · icon generator
-.github/workflows/   build.yml (installers + releases) · pages.yml (web version)
+.github/workflows/   build.yml (installers + releases)
 docs/                SPEC.md · screenshots/
 ```
 

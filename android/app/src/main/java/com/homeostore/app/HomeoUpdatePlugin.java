@@ -21,7 +21,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.URL;
+import java.net.URI;
 
 /**
  * In-app update for the sideloaded APK.
@@ -95,7 +95,7 @@ public class HomeoUpdatePlugin extends Plugin {
                 // Follow GitHub's redirect to its download host manually (https only).
                 String current = url;
                 for (int hop = 0; hop < 6; hop++) {
-                    conn = (HttpURLConnection) new URL(current).openConnection();
+                    conn = (HttpURLConnection) URI.create(current).toURL().openConnection();
                     conn.setInstanceFollowRedirects(false);
                     conn.setConnectTimeout(20000);
                     conn.setReadTimeout(30000);
