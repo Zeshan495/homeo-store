@@ -573,10 +573,10 @@
     var due = customers.reduce(function (a, c) { return a + (Number(c.balance) || 0); }, 0);
 
     var banner = '';
-    var days = Number(s.backupReminderDays) || 0;
+    // Soft, single-line note: only when this device has never been backed up or synced.
     var lastSafe = Math.max(Number(s.lastBackupAt) || 0, Number(s.lastSyncAt) || 0);
-    if (days > 0 && (inv.length || products.length) && Date.now() - lastSafe > days * 86400000) {
-      banner = '<div class="banner">' + icon('alert') + '<div class="grow">' + esc(lastSafe ? t('backupDue', { date: fmtDate(lastSafe) }) : t('backupNever')) + '</div><a class="btn sm" href="#/sync">' + esc(t('backupNow')) + '</a></div>';
+    if (!lastSafe && (inv.length || products.length || customers.length)) {
+      banner = '<a class="soft-note" href="#/sync">' + icon('download', 'sm') + '<span>' + esc(t('backupNever')) + '</span></a>';
     }
     if (!S.meds.length) {
       banner += '<div class="banner info">' + icon('leaf') + '<div class="grow">' + esc(t('noSeed')) + '</div></div>';
