@@ -63,7 +63,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "HomeoStore",
-      "artifactName": "HomeoStore-Setup-${version}-${arch}.${ext}"
+      "artifactName": "HomeoStore-Setup-${arch}.${ext}"
     },
     "mac": {
       "target": [
@@ -79,13 +79,13 @@
       "icon": "build/icon.png",
       "identity": null,
       "hardenedRuntime": false,
-      "artifactName": "HomeoStore-${version}-${arch}.${ext}",
+      "artifactName": "HomeoStore-${arch}.${ext}",
       "extendInfo": {
         "NSCameraUsageDescription": "Used to scan QR codes to import store data"
       }
     },
     "dmg": {
-      "artifactName": "HomeoStore-${version}-${arch}.${ext}"
+      "artifactName": "HomeoStore-${arch}.${ext}"
     },
     "linux": {
       "target": [
@@ -93,7 +93,7 @@
       ],
       "category": "Office",
       "icon": "build/icon.png",
-      "artifactName": "HomeoStore-${version}-${arch}.${ext}"
+      "artifactName": "HomeoStore-${arch}.${ext}"
     }
   }
 }

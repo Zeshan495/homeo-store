@@ -1,183 +1,319 @@
+<div align="center">
+
+<img src="www/icons/icon-512.png" width="112" alt="HomeoStore logo">
+
 # HomeoStore
 
-**Offline homeopathic store manager** for Windows, macOS, Android and any web browser.
-Medicines library with uses in **English and Urdu**, a remedy finder, stock, invoicing (A4 and 80 mm receipts),
-customers with balances, purchases and suppliers, reports, and **device-to-device sync by animated QR code**. No internet,
-no account and no server: all data stays on the device.
+**The offline homeopathic store manager — medicines, stock, invoices and customers, in English & اردو.**
 
-> ⚕️ **Medical disclaimer.** The remedy suggestions are traditional homeopathic indications for reference only.
-> They are not a substitute for advice from a qualified doctor.
-> روایتی ہومیوپیتھک استعمالات صرف معلومات کے لیے ہیں — یہ کسی مستند ڈاکٹر کے مشورے کا متبادل نہیں۔
+[![Latest release](https://img.shields.io/github/v/release/Zeshan495/homeo-store?style=flat-square&color=2f7d5b&label=release)](https://github.com/Zeshan495/homeo-store/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/Zeshan495/homeo-store/build.yml?style=flat-square&label=build)](https://github.com/Zeshan495/homeo-store/actions/workflows/build.yml)
+[![Downloads](https://img.shields.io/github/downloads/Zeshan495/homeo-store/total?style=flat-square&color=2f7d5b)](https://github.com/Zeshan495/homeo-store/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2f7d5b?style=flat-square)](LICENSE)
+<br>
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Offline](https://img.shields.io/badge/100%25-offline-555?style=flat-square)
+![Urdu](https://img.shields.io/badge/اردو-supported-555?style=flat-square)
+
+[**⬇️ Download**](#-download) · [**Install from terminal**](#-install-from-the-terminal) · [**Features**](#-features) · [**QR sync**](#-moving-data-between-devices-qr-sync) · [**اردو**](#-اردو-میں-رہنمائی)
+
+<img src="docs/screenshots/dashboard-1440-light.png" width="860" alt="HomeoStore dashboard">
+
+</div>
+
+> [!NOTE]
+> No internet, no account, no server. **All data stays on your device** in a local database, and moves between devices only when you send it by QR code or backup file.
 
 ---
 
-## Features
+## ⬇️ Download
 
-- **Medicines library**: 235 remedies (single remedies, mother tinctures, biochemic salts, Bach flowers, patent items), each with
-  its abbreviation, Urdu name, common potencies (or product form for patent items), keynote and uses in English and Urdu. You can add your own medicines or edit the built-in ones.
-- **Remedy finder**: type a symptom in English or Urdu (e.g. `fever` or `بخار`) and see the remedies traditionally used for it,
-  with uses in both languages and whether you have them in stock. It covers 118 conditions in 12 groups.
-- **Inventory**: potency, form, brand, pack size, batch, expiry, cost and sale price, rack, barcode, reorder level. Shows low-stock and expiry alerts.
-- **Point of sale and invoices**: fast search (barcode scanners work as keyboards), discounts, tax, cash, card, JazzCash, EasyPaisa, bank or credit,
-  partial payments, customer balances, printing on A4 or 80 mm thermal paper, reprinting, and voiding (which puts the stock back).
-- **Purchases and suppliers**: saving a purchase adds the items to stock.
-- **Reports**: sales by day and by month, top products, stock value, and CSV export.
-- **Themes**: Light, Dark and Reading (warm sepia paper with larger text). **Languages**: English and اردو (right-to-left, Noto Nastaliq Urdu).
-- **Sync and backup**: send data to another device as an animated QR code, or as a JSON backup file. Merging keeps the most recently edited version of each record.
+Get the latest installers from the **[Releases page](https://github.com/Zeshan495/homeo-store/releases/latest)**:
 
-## Screenshots
+| Platform | Download | Requirements |
+|---|---|---|
+| 🪟 **Windows** | [`HomeoStore-Setup-x64.exe`](https://github.com/Zeshan495/homeo-store/releases/latest/download/HomeoStore-Setup-x64.exe) | Windows 10 / 11, 64-bit |
+| 🍎 **macOS – Apple Silicon** | [`HomeoStore-arm64.dmg`](https://github.com/Zeshan495/homeo-store/releases/latest/download/HomeoStore-arm64.dmg) | M1, M2, M3, M4 Macs |
+| 🍎 **macOS – Intel** | [`HomeoStore-x64.dmg`](https://github.com/Zeshan495/homeo-store/releases/latest/download/HomeoStore-x64.dmg) | Intel Macs |
+| 🤖 **Android** | [`HomeoStore-android.apk`](https://github.com/Zeshan495/homeo-store/releases/latest/download/HomeoStore-android.apk) | Android 8.0 or newer |
+| 🌐 **Any browser** | Run from source | Node.js 22+ → [see below](#-run-from-source-localhost) |
+
+Not sure which Mac you have?  → **Apple menu → About This Mac**. "Chip: Apple M…" = Apple Silicon, "Processor: Intel" = Intel.
+
+> [!IMPORTANT]
+> The direct download links work when the repository is **public**. If it's private, use the terminal installers below with the GitHub CLI (`gh auth login`), which download privately.
+
+---
+
+## 💻 Install from the terminal
+
+One line per platform. Each script downloads the latest release, installs it, and starts the app. Re-run it any time to **update — your data is kept**.
+
+### 🍎 macOS (Terminal)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Zeshan495/homeo-store/main/scripts/install-mac.sh | bash
+```
+
+<details>
+<summary>What it does / manual steps</summary>
+
+```bash
+ARCH=$(uname -m); [ "$ARCH" = x86_64 ] && ARCH=x64
+curl -fL -o /tmp/HomeoStore.dmg "https://github.com/Zeshan495/homeo-store/releases/latest/download/HomeoStore-$ARCH.dmg"
+hdiutil attach /tmp/HomeoStore.dmg -nobrowse -mountpoint /tmp/hs
+cp -R /tmp/hs/HomeoStore.app /Applications/
+hdiutil detach /tmp/hs
+xattr -dr com.apple.quarantine /Applications/HomeoStore.app   # allow the unsigned app
+open -a HomeoStore
+```
+</details>
+
+### 🪟 Windows (PowerShell)
+
+Open **PowerShell** (Start → type *PowerShell*) and run:
+
+```powershell
+irm https://raw.githubusercontent.com/Zeshan495/homeo-store/main/scripts/install-windows.ps1 | iex
+```
+
+<details>
+<summary>What it does / manual steps</summary>
+
+```powershell
+$f = "$env:TEMP\HomeoStore-Setup-x64.exe"
+Invoke-WebRequest https://github.com/Zeshan495/homeo-store/releases/latest/download/HomeoStore-Setup-x64.exe -OutFile $f
+Unblock-File $f
+Start-Process $f -ArgumentList '/S' -Wait      # silent install for the current user
+& "$env:LOCALAPPDATA\Programs\HomeoStore\HomeoStore.exe"
+```
+Or with the GitHub CLI: `gh release download -R Zeshan495/homeo-store -p "*.exe"`.
+</details>
+
+### 🤖 Android
+
+**On the phone (easiest)**
+1. Open the [Releases page](https://github.com/Zeshan495/homeo-store/releases/latest) in Chrome and tap **`HomeoStore-android.apk`**.
+2. Tap the downloaded file. When asked, allow Chrome to **Install unknown apps** (Settings → Apps → Special app access → Install unknown apps).
+3. If Play Protect asks, tap **More details → Install anyway**. Open **HomeoStore**.
+
+**From a Mac / PC over USB (adb)**
+
+```bash
+brew install android-platform-tools          # macOS, once (Windows: install "SDK Platform-Tools")
+# Phone: Settings → About phone → tap "Build number" 7× → Developer options → USB debugging ON
+curl -fsSL https://raw.githubusercontent.com/Zeshan495/homeo-store/main/scripts/install-android.sh | bash
+```
+or manually: `adb install -r HomeoStore-android.apk` (`-r` updates and keeps data).
+
+### ⚠️ First-launch warnings (unsigned apps)
+
+The apps aren't code-signed (that needs paid certificates), so your system asks once:
+
+| System | Message | What to do |
+|---|---|---|
+| Windows | "Windows protected your PC" | **More info → Run anyway** |
+| macOS | "can't be opened / unidentified developer" | Right-click the app → **Open → Open**, or run `xattr -dr com.apple.quarantine /Applications/HomeoStore.app` |
+| macOS | "HomeoStore is damaged" | Same `xattr` command — it's only the download quarantine flag |
+| Android | "Blocked by Play Protect" | **More details → Install anyway** |
+
+---
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**💊 Medicines library**
+235 remedies — single remedies, 43 mother tinctures (Q), 12 biochemic tissue salts, Bach flowers and patent items — each with abbreviation, Urdu name, potencies, keynote and **uses in English and Urdu**. Add your own or edit built-ins.
+
+**🔎 Remedy finder**
+Type a symptom in English or Urdu (`fever`, `بخار`, `سر درد`) to see remedies traditionally used for it across **118 conditions**, with whether each is in stock.
+
+**📦 Inventory**
+Potency, form, brand, pack size, batch, expiry, cost/sale price, rack, barcode, reorder level — plus low-stock and expiry alerts.
+
+</td>
+<td width="50%" valign="top">
+
+**🧾 Point of sale & invoices**
+Fast search (barcode scanners work), discounts, tax, Cash / Card / JazzCash / EasyPaisa / Bank / Credit, partial payments, A4 or **80 mm thermal** printing, reprint, void (restores stock).
+
+**👥 Customers, suppliers, purchases**
+Balances and payment history; purchases add stock automatically.
+
+**📊 Reports**
+Sales by day and month, top products, stock value, CSV export.
+
+**🎨 Light · Dark · Reading themes** and a full **اردو right-to-left** interface.
+
+**📲 QR sync** between phone and computer — fully offline.
+
+</td>
+</tr>
+</table>
+
+## 📸 Screenshots
 
 | | Light | Dark | Reading |
 |---|---|---|---|
-| Dashboard | ![](docs/screenshots/dashboard-1440-light.png) | ![](docs/screenshots/dashboard-1440-dark.png) | ![](docs/screenshots/dashboard-1440-reading.png) |
-| Remedy finder | ![](docs/screenshots/finder-fever-1440-light.png) | ![](docs/screenshots/finder-fever-1440-dark.png) | ![](docs/screenshots/finder-fever-1440-reading.png) |
-| New invoice (POS) | ![](docs/screenshots/pos-1440-light.png) | ![](docs/screenshots/pos-1440-dark.png) | ![](docs/screenshots/pos-1440-reading.png) |
-| Invoice | ![](docs/screenshots/invoice-1440-light.png) | ![](docs/screenshots/invoice-1440-dark.png) | ![](docs/screenshots/invoice-1440-reading.png) |
+| **Dashboard** | ![](docs/screenshots/dashboard-1440-light.png) | ![](docs/screenshots/dashboard-1440-dark.png) | ![](docs/screenshots/dashboard-1440-reading.png) |
+| **Remedy finder** | ![](docs/screenshots/finder-fever-1440-light.png) | ![](docs/screenshots/finder-fever-1440-dark.png) | ![](docs/screenshots/finder-fever-1440-reading.png) |
+| **New invoice** | ![](docs/screenshots/pos-1440-light.png) | ![](docs/screenshots/pos-1440-dark.png) | ![](docs/screenshots/pos-1440-reading.png) |
+| **Invoice** | ![](docs/screenshots/invoice-1440-light.png) | ![](docs/screenshots/invoice-1440-dark.png) | ![](docs/screenshots/invoice-1440-reading.png) |
 
-Phone (390 px):
+<details>
+<summary><b>📱 Phone screenshots · اردو interface · print output</b></summary>
 
 | Dashboard | Remedy finder | POS | Invoice |
 |---|---|---|---|
 | ![](docs/screenshots/dashboard-390-light.png) | ![](docs/screenshots/finder-fever-390-reading.png) | ![](docs/screenshots/pos-390-dark.png) | ![](docs/screenshots/invoice-390-light.png) |
 
-Urdu UI: ![](docs/screenshots/finder-bukhar-1440-light-ur.png)
+**Urdu interface**
+![](docs/screenshots/finder-bukhar-1440-light-ur.png)
 
-Print output: [A4](docs/screenshots/print-preview-a4.png) · [80 mm receipt](docs/screenshots/print-preview-80mm.png).
-All screenshots are in [`docs/screenshots/`](docs/screenshots/).
+**Print output:** [A4 invoice](docs/screenshots/print-preview-a4.png) · [80 mm receipt](docs/screenshots/print-preview-80mm.png)
+</details>
 
 ---
 
-## Run it locally
+## 🔄 Moving data between devices (QR sync)
 
-You need [Node.js](https://nodejs.org) 22 or newer (Android builds need Node 24 or newer).
+Works fully offline, **phone → computer** and **computer → phone**.
 
-```bash
-npm install
-npm start            # web version → open http://localhost:47811
-npm run electron     # desktop window (same app, Electron)
+```
+ Sender (has the data)                         Receiver
+ ─────────────────────                         ────────
+ Sync & backup → Send by QR                    Sync & backup → Receive by QR
+ Choose "All data" or "Changes since last"     Start camera, point at the sender's screen
+ Animated QR cycles through frames   ──────▶   Progress fills; missed frames caught next loop
+ Tap "Done, mark as synced"                    Check preview → "Merge into this device"
 ```
 
-`npm start` runs `server.js`, a small static server with no dependencies. It listens only on `127.0.0.1:47811`, so other computers on the network can't reach it.
-Always open it as **`http://localhost:47811`**. Browser storage belongs to the exact address, so `127.0.0.1:47811` or another port would show an empty store.
-(`PORT=48000 npm start` changes the port, but the data stays with the old address.)
+- Each record keeps whichever copy was **edited most recently**; deletions sync too.
+- Theme, language and invoice numbering are **per device**. Give each device its own prefix (e.g. `INV-PC-`, `INV-MOB-`) in **Settings**.
+- No camera? Use **Scan from image** with a screenshot of each frame.
+- Big store? **Backup file** is faster: export a `.json`, send it by USB / WhatsApp / Nearby Share, then **Restore from a file**.
 
-You can also open `www/index.html` directly, because it uses no modules and no build step. Some browsers limit storage and the camera for `file://` pages, though.
-
-## Build installers yourself
-
-| Target | Command | Output |
-|---|---|---|
-| Windows (x64 NSIS installer) | `npm run dist:win` (run on Windows) | `dist/HomeoStore-Setup-<ver>-x64.exe` |
-| macOS (Intel + Apple Silicon DMG) | `npm run dist:mac` (run on a Mac) | `dist/HomeoStore-<ver>-x64.dmg`, `…-arm64.dmg` |
-| Linux (AppImage, optional) | `npm run dist:linux` | `dist/HomeoStore-<ver>-x86_64.AppImage` |
-| Android APK | `npx cap sync android` then `cd android && ./gradlew assembleDebug` | `android/app/build/outputs/apk/debug/app-debug.apk` |
-
-Android needs JDK 21 and the Android SDK (Android Studio installs both). You can also run `npm run android:open` and press ▶ in Android Studio.
-App icons are made from `scripts/icon.svg` with `npm i --no-save @resvg/resvg-js && npm run icons`.
-
-## Put it on GitHub and get installers automatically
-
-1. Create an **empty** repository on GitHub (for example `homeostore`).
-2. Push this folder. It already has a local git repository with one commit:
-   ```bash
-   git remote add origin https://github.com/<you>/homeostore.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Open the **Actions** tab. The *Build installers* workflow builds Windows, macOS and Android on every push to `main`.
-   When it finishes, download the installers from the run's **Artifacts** section.
-4. To publish a **Release** with all installers attached, push a version tag:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-   The installers then appear under **Releases**.
-5. *(Optional)* Sign the Android release APK. Without signing secrets, CI builds a debug APK, which installs fine but can't be updated by a differently signed build.
-   ```bash
-   keytool -genkeypair -v -keystore homeostore.keystore -alias homeostore -keyalg RSA -keysize 2048 -validity 10000
-   base64 -w0 homeostore.keystore   # macOS: base64 -i homeostore.keystore
-   ```
-   Add these repository secrets (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
-   `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. **Keep the keystore file safe and never commit it.** Every future update must be signed with the same key.
-6. *(Optional)* For a **web version** on GitHub Pages, open Settings → Pages and set Source to **GitHub Actions**. The *Deploy web version* workflow then publishes `www/`.
-   Data in the web version is stored separately in each browser.
-
-## Installing the unsigned apps
-
-The installers are not code-signed, because that needs paid certificates, so the operating system warns you the first time:
-
-- **Windows**: SmartScreen shows "Windows protected your PC". Click **More info → Run anyway**.
-- **macOS**: right-click (or Control-click) **HomeoStore.app** in Applications and choose **Open**, then **Open** again.
-  If macOS says the app "is damaged", run `xattr -dr com.apple.quarantine /Applications/HomeoStore.app` in Terminal.
-  Download `arm64` for Apple Silicon (M1–M4) or `x64` for Intel Macs.
-- **Android**: open the `.apk`. When asked, allow your browser or file manager to **install unknown apps**
-  (Settings → Apps → Special access → Install unknown apps). Play Protect may ask you to confirm. Choose **Install anyway**.
-
-## Moving data between devices (QR sync)
-
-QR sync works fully offline, in both directions: phone → computer or computer → phone.
-
-1. On the device that **has** the data, open **Sync & backup → Send by QR**.
-   Choose **All data** for the first time, or **Changes since last sync** after that, then tap **Show QR code**.
-   An animated QR code appears and cycles through its frames. You can pause it, step through it, or change the speed.
-2. On the **receiving** device, open **Sync & backup → Receive by QR → Start camera** and point the camera at the screen.
-   Hold steady. The progress bar fills as frames are captured, and any missed frames are picked up on the next loop.
-   (If there is no camera, use **Scan from image** with a screenshot or photo of each frame.)
-3. When all frames are in, check the preview (new, updated and unchanged records) and tap **Merge into this device**.
-4. On the sender, tap **Done, mark as synced** so the next transfer only sends newer changes.
-
-Rules: each record keeps whichever copy was edited most recently, and deletions sync too.
-Theme, language and invoice numbering (prefix and next number) are **per device** and never imported.
-**Give each device its own invoice prefix** (for example `INV-PC-` and `INV-MOB-`) in Settings, so two devices never issue the same number.
-If a number already exists anyway, the app skips to the next free one.
-
-For large stores, **Backup file** is faster. Export a `.json` file and move it by USB, email, WhatsApp or Nearby Share, then use **Restore from a file** on the other device. Restoring uses the same merge rules.
-
-## Where your data is stored
-
-Everything is kept in the device's local browser database (IndexedDB, database `homeostore`). No data leaves the device unless you export it.
+## 💾 Where your data is stored
 
 | Platform | Location |
 |---|---|
-| Windows app | `%APPDATA%\HomeoStore\` (IndexedDB folder inside) |
-| macOS app | `~/Library/Application Support/HomeoStore/` |
-| Linux app | `~/.config/HomeoStore/` |
-| Android app | The app's private storage. **It is deleted when you uninstall the app or use "Clear data"**. Backups you export go to `Documents/HomeoStore/` and/or the share sheet. |
-| Browser (`npm start` / Pages) | That browser's profile, for that exact address. Clearing site data deletes it. |
+| Windows | `%APPDATA%\HomeoStore\` |
+| macOS | `~/Library/Application Support/HomeoStore/` |
+| Android | App's private storage (backups go to `Documents/HomeoStore/`) |
+| Browser | That browser's profile, for `http://localhost:47811` only |
 
-The desktop app and a browser on the same computer keep **separate** data. Use QR sync or a backup file to copy between them.
+> [!WARNING]
+> On Android, **uninstalling the app or "Clear data" deletes everything**. Export a backup before uninstalling or changing phones. Updating (installing a newer APK over the old one) keeps your data.
 
-**Back up regularly.** Use **Sync & backup → Backup file** and keep the file somewhere else (USB drive, cloud, another phone).
-The dashboard reminds you when a backup is due. Before uninstalling or changing phones, always export a backup first.
+---
 
-## Project layout
+## 🛠 Run from source (localhost)
+
+Requires [Node.js](https://nodejs.org) 22+ (Android builds need 24+).
+
+```bash
+git clone https://github.com/Zeshan495/homeo-store.git
+cd homeo-store
+npm install
+npm start            # → open http://localhost:47811 in your browser
+npm run electron     # → same app as a desktop window
+```
+
+Always use exactly `http://localhost:47811` — browser data belongs to that address, so a different port shows an empty store.
+
+### Build installers yourself
+
+| Target | Command | Output |
+|---|---|---|
+| Windows | `npm run dist:win` (on Windows) | `dist/HomeoStore-Setup-x64.exe` |
+| macOS | `npm run dist:mac` (on a Mac) | `dist/HomeoStore-arm64.dmg`, `dist/HomeoStore-x64.dmg` |
+| Android | `npx cap sync android && cd android && ./gradlew assembleDebug` | `android/app/build/outputs/apk/debug/app-debug.apk` |
+
+Android needs JDK 21 + Android SDK (Android Studio installs both); `npm run android:open` opens it in Android Studio.
+
+---
+
+## 🚀 Publishing a release
+
+Every push to `main` builds Windows, macOS and Android in **[GitHub Actions](https://github.com/Zeshan495/homeo-store/actions)** (download from the run's *Artifacts*). To publish a **Release** that everyone can download:
+
+```bash
+# 1. Write what changed at the top of CHANGELOG.md (and RELEASE_NOTES.md if you like)
+# 2. Bump the version, commit, tag and push in one go:
+npm version patch          # 1.0.0 → 1.0.1   (minor: 1.1.0, major: 2.0.0)
+git push --follow-tags
+```
+
+The workflow builds all three platforms and creates the release **"HomeoStore v1.0.1"** with the installers attached. Watch it with `gh run watch`.
+
+Android version codes increase automatically with each build, so phones accept every new APK as an update.
+
+<details>
+<summary><b>🔐 Optional: sign the Android app with your own key</b></summary>
+
+By default the APK is signed with a fixed debug key from this repo, so updates always install over each other. For a private release key:
+
+```bash
+keytool -genkeypair -v -keystore homeostore.keystore -alias homeostore -keyalg RSA -keysize 2048 -validity 10000
+base64 -i homeostore.keystore | pbcopy        # macOS: copies it to the clipboard
+```
+
+Add repository secrets (**Settings → Secrets and variables → Actions**): `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+**Keep the keystore safe and never commit it.** Note: switching from the debug key to your own key means phones must uninstall the old app once (export a backup first).
+</details>
+
+<details>
+<summary><b>🌐 Optional: web version on GitHub Pages</b></summary>
+
+Settings → Pages → Source: **GitHub Actions**. The *Deploy web version* workflow publishes `www/`. Data is stored separately in each visitor's browser. (Pages on a private repo needs a paid GitHub plan.)
+</details>
+
+## 📁 Project structure
 
 ```
-www/                 the whole app (plain HTML/CSS/JS, works offline, no build step)
-  data/              medicines.js (235 remedies) and conditions.js (118 conditions), EN + UR
-  js/                db.js (IndexedDB), i18n.js, qrsync.js, native.js (Android bridges), app.js
-server.js            zero-dependency localhost server (npm start)
-electron/            desktop shell: main.js (starts the server on 127.0.0.1:47811), preload.js
-android/             Capacitor Android project (camera permission, print plugin HomeoPrintPlugin.java)
-capacitor.config.json
-scripts/             icon source (icon.svg) and generator
-.github/workflows/   build.yml (installers + releases), pages.yml (optional web version)
-docs/                SPEC.md, screenshots/
+www/                 the app (plain HTML/CSS/JS, offline, no build step)
+  data/              medicines.js (235 remedies) · conditions.js (118 conditions) — EN + UR
+  js/                db.js (IndexedDB) · i18n.js · qrsync.js · native.js (Android) · app.js
+server.js            zero-dependency localhost server  (npm start → 127.0.0.1:47811)
+electron/            desktop shell (Windows / macOS)
+android/             Capacitor Android project
+scripts/             install-mac.sh · install-windows.ps1 · install-android.sh · icon generator
+.github/workflows/   build.yml (installers + releases) · pages.yml (web version)
+docs/                SPEC.md · screenshots/
 ```
 
 ---
 
-## اردو میں مختصر رہنمائی
+## 🇵🇰 اردو میں رہنمائی
 
-**ہومیو اسٹور** ہومیوپیتھک دکان کے لیے ایک آف لائن ایپ ہے جو ونڈوز، میک، اینڈرائیڈ اور براؤزر پر چلتی ہے۔ اس میں ادویات کی فہرست (انگریزی اور اردو میں استعمال کے ساتھ)، علاج تلاش، اسٹاک، بل، گاہک، خریداری اور رپورٹس شامل ہیں۔ انٹرنیٹ کی ضرورت نہیں۔ تمام ڈیٹا آپ کی اپنی ڈیوائس پر محفوظ رہتا ہے۔
+<div dir="rtl">
 
-- **انسٹال**: GitHub کے **Releases** صفحے سے اپنی ڈیوائس کے لیے فائل ڈاؤن لوڈ کریں: ونڈوز کے لیے `.exe`، میک کے لیے `.dmg` اور اینڈرائیڈ کے لیے `.apk`۔ ونڈوز پر انتباہ آئے تو **More info ← Run anyway** دبائیں۔ اینڈرائیڈ پر "نامعلوم ایپس انسٹال کرنے" کی اجازت دیں۔
-- **کمپیوٹر پر چلانا**: `npm install` کے بعد `npm start` چلائیں اور براؤزر میں `http://localhost:47811` کھولیں۔
-- **کیو آر سے ڈیٹا منتقل کرنا**: ڈیٹا والی ڈیوائس پر **سنک اور بیک اپ ← QR سے بھیجیں** کھولیں۔ دوسری ڈیوائس پر **QR سے وصول کریں ← کیمرہ شروع کریں** دبا کر کیمرا اسکرین کی طرف رکھیں۔ تمام فریم وصول ہونے کے بعد **اس ڈیوائس میں ملائیں** دبائیں۔
-- **بل نمبر**: ہر ڈیوائس کا بل نمبر کا سابقہ الگ رکھیں (مثلاً `INV-PC-` اور `INV-MOB-`)۔
-- **بیک اپ**: باقاعدگی سے بیک اپ فائل محفوظ کریں۔ اینڈرائیڈ پر ایپ ان انسٹال کرنے سے اس کا ڈیٹا بھی مٹ جاتا ہے۔
-- **انتباہ**: ادویات کے استعمالات صرف روایتی معلومات کے لیے ہیں۔ علاج کے لیے کسی مستند ڈاکٹر سے مشورہ کریں۔
+**ہومیو اسٹور** ہومیوپیتھک دکان کے لیے ایک آف لائن ایپ ہے جو ونڈوز، میک، اینڈرائیڈ اور براؤزر پر چلتی ہے۔ اس میں ادویات کی فہرست (انگریزی اور اردو میں استعمال کے ساتھ)، علاج تلاش، اسٹاک، بل، گاہک، خریداری اور رپورٹس شامل ہیں۔ انٹرنیٹ کی ضرورت نہیں، تمام ڈیٹا آپ کی اپنی ڈیوائس پر محفوظ رہتا ہے۔
 
-## License
+- **ڈاؤن لوڈ**: [Releases](https://github.com/Zeshan495/homeo-store/releases/latest) صفحے سے ونڈوز کے لیے `.exe`، میک کے لیے `.dmg` اور اینڈرائیڈ کے لیے `.apk` فائل لیں۔
+- **ونڈوز**: انتباہ آئے تو **More info** پھر **Run anyway** دبائیں۔
+- **میک**: ایپ پر رائٹ کلک کر کے **Open** دبائیں۔
+- **اینڈرائیڈ**: فائل کھولیں اور "نامعلوم ایپس انسٹال کرنے" کی اجازت دیں۔
+- **اپ ڈیٹ**: نیا ورژن پرانے کے اوپر انسٹال کریں، آپ کا ڈیٹا محفوظ رہے گا۔
+- **کیو آر سے ڈیٹا منتقل کرنا**: ڈیٹا والی ڈیوائس پر **سنک اور بیک اپ ← QR سے بھیجیں** کھولیں۔ دوسری ڈیوائس پر **QR سے وصول کریں ← کیمرہ شروع کریں** دبا کر کیمرا اسکرین کی طرف رکھیں، پھر **اس ڈیوائس میں ملائیں** دبائیں۔
+- **بل نمبر**: ہر ڈیوائس کا سابقہ الگ رکھیں (مثلاً `INV-PC-` اور `INV-MOB-`)۔
+- **بیک اپ**: باقاعدگی سے بیک اپ فائل محفوظ کریں۔ اینڈرائیڈ پر ایپ ان انسٹال کرنے سے ڈیٹا مٹ جاتا ہے۔
 
-[MIT](LICENSE). Remedy data is compiled from traditional homeopathic materia medica for reference only.
+</div>
+
+---
+
+> [!CAUTION]
+> **Medical disclaimer.** Remedy suggestions are traditional homeopathic indications for reference only and are not a substitute for advice from a qualified doctor.
+> <br>روایتی ہومیوپیتھک استعمالات صرف معلومات کے لیے ہیں — یہ کسی مستند ڈاکٹر کے مشورے کا متبادل نہیں۔
+
+<div align="center">
+
+**[MIT License](LICENSE)** · Made for homeopathic stores in Pakistan 🇵🇰 · [Changelog](CHANGELOG.md)
+
+</div>

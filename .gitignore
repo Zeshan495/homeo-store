@@ -35,3 +35,6 @@ Thumbs.db
 .idea/
 *.log
 npm-debug.log*
+
+# Fixed public debug key (not secret) so debug APK updates install over each other
+!android/app/homeostore-debug.jks
