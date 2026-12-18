@@ -1,0 +1,275 @@
+/* HomeoStore — UI strings (English + Urdu). window.I18N, window.t */
+(function () {
+  'use strict';
+  var en = {
+    skipToContent: 'Skip to content', brandSub: 'Homeopathic store', collapse: 'Collapse sidebar', more: 'More', close: 'Close',
+    grpStore: 'Store', grpMedicines: 'Medicines', grpManage: 'Manage',
+    nav_dashboard: 'Dashboard', nav_dashboard_short: 'Home', nav_pos: 'New invoice', nav_pos_short: 'Sell', nav_invoices: 'Invoices',
+    nav_customers: 'Customers', nav_medicines: 'Medicines', nav_medicines_short: 'Medicines', nav_finder: 'Remedy finder', nav_inventory: 'Inventory', nav_inventory_short: 'Stock',
+    nav_purchases: 'Purchases & suppliers', nav_reports: 'Reports', nav_sync: 'Sync & backup', nav_settings: 'Settings',
+    theme: 'Theme', theme_light: 'Light', theme_dark: 'Dark', theme_reading: 'Reading', language: 'Language',
+
+    save: 'Save', cancel: 'Cancel', confirm: 'Confirm', delete: 'Delete', edit: 'Edit', clear: 'Clear', remove: 'Remove', print: 'Print',
+    all: 'All', custom: 'Custom', viewAll: 'View all', showMore: 'Show more', areYouSure: 'Are you sure?', saved: 'Saved', deleted: 'Deleted',
+    typeToConfirm: 'Type {word} to confirm', notFound: 'Not found', never: 'Never', off: 'Off', daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly',
+    errRequired: 'This field is required', errNumber: 'Enter a valid number', errMin: 'Must be at least {min}', errQty: 'Quantity must be more than 0',
+    errLoad: 'This screen could not load', commaSep: 'Separate with commas', onePerLine: 'One per line', typeToSearch: 'Type to search',
+
+    greet: 'Good day', greetName: 'Welcome, {name}', todaySalesCount: "Today's sales from {n} invoices", newInvoice: 'New invoice', addProduct: 'Add product',
+    monthSales: 'This month', nInvoices: '{n} invoices', customerDues: 'Customer dues', nCustomers: '{n} customers', lowStock: 'Low stock',
+    nProducts: 'of {n} products', expiringSoon: 'Expiring', within90: 'within 90 days', recentInvoices: 'Recent invoices', needsAttention: 'Needs attention',
+    noInvoicesYet: 'No invoices yet', noInvoicesHint: 'Sales you make will be listed here.', allGood: 'Stock looks healthy', allGoodHint: 'Nothing is low or close to expiry.',
+    backupDue: 'Last backup or sync was on {date}. Save a copy so a lost or broken device does not cost you your records.',
+    backupNever: 'You have not backed up yet. Save a copy so a lost or broken device does not cost you your records.', backupNow: 'Back up now',
+    noSeed: 'The medicine library is not installed, so the medicine list and remedy finder are empty. You can still add your own medicines.',
+    expired: 'Expired', expires: 'Expires {m}', stockN: 'Stock {n}', walkIn: 'Walk-in customer',
+
+    searchMedicines: 'Search medicines', searchMedicinesPh: 'Search by name, abbreviation, use or اردو', addMedicine: 'Add medicine', editMedicine: 'Edit medicine',
+    filterByType: 'Filter by type', nMedicines: '{n} medicines', noMatch: 'Nothing matches', noMatchMedHint: 'Try a shorter word, or clear the type filter.',
+    noMedicines: 'No medicines yet', noMedicinesHint: 'Add a medicine to start your library.', inStockN: 'In stock: {n}', medicineDetails: 'Medicine',
+    usesEn: 'Uses (English)', usesUr: 'Uses (Urdu)', inYourStock: 'In your stock', notInStock: 'Not in your inventory yet.', addToInventory: 'Add to inventory',
+    resetToDefault: 'Reset to library version', resetMedMsg: 'Your edits to this medicine will be removed and the library version shown again.',
+    deleteMedicine: 'Delete medicine', deleteMedMsg: 'Delete {name} from your medicines? Products already in stock are kept.',
+    type_single: 'Single remedy', 'type_mother-tincture': 'Mother tincture', type_biochemic: 'Biochemic salt', 'type_bach-flower': 'Bach flower', type_patent: 'Patent / combination',
+    f_name: 'Name', f_abbr: 'Abbreviation', f_nameUr: 'Name in Urdu', f_type: 'Type', f_potencies: 'Potencies', f_keynotes: 'Keynote', f_tags: 'Search tags',
+    nInvoices_one: '1 invoice', nCustomers_one: '1 customer', nItems_one: '1 item', nMedicines_one: '1 medicine', nItemsSold_one: '1 item sold',
+    todaySalesCount_one: "Today's sales from 1 invoice", nProducts_one: 'of 1 product',
+    disclaimer: 'Traditional homeopathic indications for reference only — not a substitute for advice from a qualified doctor.',
+
+    finderIntro: 'Type a symptom or condition in English or Urdu to see remedies traditionally used for it.', searchSymptom: 'Search a symptom',
+    finderPh: 'e.g. fever, cough, بخار, سر درد', browseByGroup: 'Browse by group', noConditions: 'No conditions available',
+    alsoMentioned: 'Other medicines that mention this', remediesMentioning: 'Medicines that mention “{q}”', notStocked: 'Not stocked',
+    noRemedyFound: 'Nothing found for “{q}”', noRemedyHint: 'Try one simple word, such as “cough”, “pain” or “نیند”.',
+    'grp_General': 'General', 'grp_Head & Mind': 'Head & mind', 'grp_Eyes/Ear/Nose/Throat': 'Eyes, ear, nose, throat', 'grp_Respiratory': 'Respiratory',
+    'grp_Digestive': 'Digestive', 'grp_Urinary': 'Urinary', 'grp_Skin & Hair': 'Skin & hair', 'grp_Joints & Muscles': 'Joints & muscles',
+    "grp_Women's Health": "Women's health", 'grp_Children': 'Children', 'grp_Injuries & First Aid': 'Injuries & first aid', 'grp_Sleep & Nerves': 'Sleep & nerves',
+
+    searchProducts: 'Search products', searchProductsPh: 'Search name, potency, brand, barcode', allForms: 'All forms', allBrands: 'All brands',
+    inv_all: 'All', inv_low: 'Low stock', inv_expiring: 'Expiring in 90 days', inv_out: 'Out of stock', items: 'Items', unitsInStock: 'Units in stock',
+    valueAtCost: 'Value at cost', valueAtSale: 'Value at sale price', product: 'Product', products: 'Products', stock: 'Stock',
+    noMatchInvHint: 'Try another word or clear the filters.', noProducts: 'No products in stock yet', noProductsHint: 'Add what you sell, or pick a medicine from the library and add it to stock.',
+    browseMedicines: 'Browse medicines', editProduct: 'Edit product', deleteProduct: 'Delete product', deleteProductMsg: 'Delete {name}? Past invoices keep their copy of it.',
+    productAdded: '{name} added to inventory',
+    f_medicine: 'Medicine (from library)', f_medicinePh: 'Start typing a medicine name', f_medicineHint: 'Optional. Links this product to its uses.',
+    f_productName: 'Product name', f_potency: 'Potency', f_form: 'Form', f_brand: 'Brand', f_packSize: 'Pack size', f_salePrice: 'Sale price', f_costPrice: 'Cost price',
+    f_stock: 'Quantity in stock', f_reorder: 'Reorder at', f_reorderHint: 'Shown as low stock at or below this', f_expiry: 'Expiry', f_batch: 'Batch no.',
+    f_barcode: 'Barcode', f_rack: 'Rack / shelf', f_notes: 'Notes', f_phone: 'Phone', f_address: 'Address',
+    form_Dilution: 'Dilution', 'form_Mother Tincture': 'Mother tincture', 'form_Globules/Pills': 'Globules / pills', form_Tablets: 'Tablets',
+    'form_Biochemic Tablets': 'Biochemic tablets', form_Drops: 'Drops', form_Ointment: 'Ointment', form_Syrup: 'Syrup', form_Oil: 'Oil', form_Other: 'Other',
+
+    posSearchPh: 'Search or scan a product', posKeysHint: 'Use ↑ ↓ to choose and Enter to add. Press Ctrl+N for a new invoice.', cart: 'Invoice',
+    customer: 'Customer', quickAddCustomer: 'Add new customer', cartEmpty: 'No items yet', cartEmptyHint: 'Search on the left and add products.',
+    posNoProducts: 'Add products to your inventory before selling.', outOfStock: 'Out of stock', decrease: 'Decrease', increase: 'Increase',
+    qty: 'Qty', price: 'Price', disc: 'Disc.', lineDiscount: 'Line discount', subtotal: 'Subtotal', invoiceDiscount: 'Discount', taxN: 'Tax ({n}%)',
+    total: 'Total', paymentMethod: 'Payment method', paid: 'Paid', due: 'Balance due', notesPh: 'Optional note on the invoice', savePrint: 'Save & print',
+    clearCart: 'Clear this invoice?', clearCartMsg: 'All items will be removed from the current invoice.',
+    notEnoughStock: 'Only {n} of {name} in stock', invoiceSaved: 'Invoice {no} saved', productMissing: '{name} is no longer in inventory',
+    dueNeedsCustomer: 'Choose a customer to record an unpaid balance.',
+    pay_Cash: 'Cash', pay_Card: 'Card', pay_JazzCash: 'JazzCash', pay_EasyPaisa: 'EasyPaisa', pay_Bank: 'Bank transfer', pay_Credit: 'Credit (pay later)',
+
+    searchInvoices: 'Search invoices', searchInvoicesPh: 'Invoice no., customer or item', from: 'From', to: 'To', status: 'Status', allStatuses: 'All statuses',
+    status_paid: 'Paid', status_partial: 'Partly paid', status_unpaid: 'Unpaid', status_void: 'Void', invoiceNo: 'Invoice', date: 'Date',
+    voidInvoice: 'Void invoice', voidMsg: 'Void {no}? Its items go back into stock and any balance is removed from the customer.',
+    invoiceVoided: 'Invoice {no} voided', voidedOn: 'This invoice was voided on {date}. Its stock was returned.', printFailed: 'Printing is not available here.',
+
+    addCustomer: 'Add customer', editCustomer: 'Edit customer', searchCustomers: 'Search customers', searchCustomersPh: 'Search name, phone or address',
+    noCustomers: 'No customers yet', noCustomersHint: 'Save regular customers to track their purchases and dues.', balance: 'Balance',
+    deleteCustomer: 'Delete customer', deleteCustomerMsg: 'Delete {name}? Their past invoices are kept.', balanceDue: 'Balance due', totalPurchases: 'Total purchases',
+    purchaseHistory: 'Purchase history', payments: 'Payments received', noPayments: 'No payments recorded', recordPayment: 'Record payment', amount: 'Amount',
+    paymentRecorded: 'Payment of {amt} recorded', nItems: '{n} items',
+
+    purchases: 'Purchases', suppliers: 'Suppliers', newPurchase: 'New purchase', addSupplier: 'Add supplier', editSupplier: 'Edit supplier', deleteSupplier: 'Delete supplier',
+    number: 'Number', supplier: 'Supplier', noSupplier: 'No supplier', addSupplierHint: 'Add suppliers in the Suppliers tab.', totalPurchased: 'Total purchased',
+    noPurchases: 'No purchases yet', noPurchasesHint: 'Record stock you buy. Saving a purchase adds it to inventory.', noSuppliers: 'No suppliers yet',
+    noSuppliersHint: 'Add the distributors you buy from.', addLine: 'Add line', updateCost: 'Update product cost price', savePurchase: 'Save purchase', cost: 'Cost',
+    pickProduct: 'Line {n}: choose a product from the list', addAtLeastOne: 'Add at least one product', addProductsFirst: 'Add products to inventory first.',
+    purchaseSaved: 'Purchase {no} saved, stock updated', voidPurchase: 'Void purchase', voidPurchaseMsg: 'The quantities in this purchase will be removed from stock.',
+    purchaseVoided: 'This purchase was voided.',
+
+    dateRange: 'Date range', range_today: 'Today', range_7d: '7 days', range_30d: '30 days', range_month: 'This month', range_custom: 'Custom',
+    sales: 'Sales', avgSale: 'Average sale', nItemsSold: '{n} items sold', collected: 'Collected', dueCreated: 'Unpaid', estProfit: 'Gross profit',
+    estProfitHint: 'Using current cost prices', salesByDay: 'Sales by day', salesByHour: 'Sales by hour', peak: 'Highest', salesChartAria: 'Bar chart of sales over the selected period',
+    topProducts: 'Top products', revenue: 'Revenue', noSalesInRange: 'No sales in this period', stockValue: 'Stock value', lowStockN: '{n} low in stock',
+    potentialMargin: 'Potential margin', exportCsv: 'Export to spreadsheet (CSV)', csvSales: 'Sales', csvItems: 'Items sold', csvStock: 'Inventory', exported: 'File saved',
+
+    s_store: 'Store details', s_storeName: 'Store name', s_ownerName: 'Owner name', s_invoices: 'Invoices & money', s_currency: 'Currency symbol', s_taxRate: 'Tax rate (%)',
+    s_prefixHint: 'Using more than one device? Give each its own prefix (e.g. INV-PC-, INV-MOB-) so invoice numbers never clash. Prefix and counter are not copied by sync.',
+    s_prefix: 'Invoice number prefix', s_nextNo: 'Next invoice number', s_paper: 'Print paper size', s_thermal: '80 mm receipt printer', s_backupRemind: 'Backup reminder',
+    s_footer: 'Invoice footer text', saveSettings: 'Save settings', settingsSaved: 'Settings saved', s_appearance: 'Appearance', s_data: 'Data on this device',
+    deviceId: 'Device ID', lastSync: 'Last sync', lastBackup: 'Last backup', storage: 'Storage', storagePersistent: 'Protected from automatic clean-up',
+    storageBestEffort: 'May be cleared by the system when space is low. Back up regularly.', storageUnknown: 'Unknown', records: 'Records',
+    seedData: 'Medicine library', seedCounts: '{m} medicines, {c} conditions', openSync: 'Open sync & backup', dangerZone: 'Erase all data',
+    eraseHint: 'Removes every product, invoice, customer and setting from this device. Back up first if you might need them.', eraseAll: 'Erase all data',
+    eraseMsg: 'Everything stored on this device will be deleted. This cannot be undone.', erased: 'All data erased',
+    store_medicines: 'Custom medicines', store_products: 'Products', store_customers: 'Customers', store_suppliers: 'Suppliers', store_invoices: 'Invoices',
+    store_purchases: 'Purchases', store_settings: 'Settings',
+
+    syncIntro: 'Move your data between phones and computers without internet. One device shows a moving QR code, the other scans it. Matching records keep whichever was edited last.',
+    sync_send: 'Send by QR', sync_receive: 'Receive by QR', sync_file: 'Backup file', whatToSend: 'What to send',
+    sendAll: 'All data', sendAllHint: 'Everything on this device', sendChanges: 'Changes since last sync', sinceDate: 'Edited after {date}', neverSynced: 'Available after the first sync',
+    makeQr: 'Show QR code', nothingToSend: 'Nothing has changed since the last sync.', qrStats: '{records} records, {kb} KB, {n} frames', uncompressed: '(not compressed)',
+    qrTooBig: 'This is a lot of frames. A backup file is quicker for large transfers.', qrAria: 'Animated QR code with your data',
+    prevFrame: 'Previous frame', nextFrame: 'Next frame', pause: 'Pause', play: 'Play', speed: 'Speed', speedFast: 'Fast', speedNormal: 'Normal', speedSlow: 'Slow', speedVerySlow: 'Very slow',
+    frameOf: 'Frame {i} of {n}', qrHowTo: 'On the other device open Sync, choose Receive by QR and point the camera here. Missed frames are picked up on the next loop.',
+    markSynced: 'Done, mark as synced', markedSynced: 'Marked as synced',
+    startCamera: 'Start camera', stopCamera: 'Stop camera', scanImage: 'Scan from image', waitingFrames: 'Waiting for QR frames', receiving: 'Receiving', decoding: 'Decoding',
+    framesOf: '{got} of {n} frames', receiveHint: 'Hold steady about 20–30 cm from the screen. Frames can arrive in any order.',
+    newSession: 'A different QR transfer was detected. Starting over with it.', noQrInImage: 'No HomeoStore QR code was found in that image.',
+    errInsecure: 'The camera only works on a secure page (https or localhost). Open the app from http://localhost:47811 or the installed app, or use “Scan from image”.',
+    errNoCamera: 'No camera was found on this device. Use “Scan from image” instead.',
+    errCamDenied: 'Camera permission was refused. Allow camera access for this app in your browser or system settings, then try again.',
+    errCamGeneric: 'The camera could not start.', errDecode: 'The received data could not be read.', errNoDecompress: 'This browser cannot unpack compressed data. Update it or use a backup file.',
+    errNotHomeo: 'This is not a HomeoStore export.', errBadFile: 'This file could not be restored.',
+    readyToMerge: 'Ready to merge', fromDevice: 'From device {id}, exported {date}', data: 'Data', newRecords: 'New', updatedRecords: 'Updated', unchanged: 'Unchanged',
+    mergeRule: 'Records edited more recently replace older ones. Theme, language and invoice numbering on this device are not changed.', merge: 'Merge into this device', mergedN: '{n} records merged',
+    backupTitle: 'Save a backup', backupHint: 'Download everything as a single file. Keep it on a USB drive, email or cloud storage.', downloadBackup: 'Download backup',
+    shareBackup: 'Share backup', backupSaved: 'Backup saved', shareFailed: 'Sharing did not complete.',
+    restoreTitle: 'Restore from a file', restoreHint: 'Pick a HomeoStore backup. You will see what changes before anything is merged.', chooseFile: 'Choose backup file'
+  };
+
+  var ur = {
+    skipToContent: 'مواد پر جائیں', brandSub: 'ہومیو پیتھک اسٹور', collapse: 'سائیڈ بار چھوٹا کریں', more: 'مزید', close: 'بند کریں',
+    grpStore: 'اسٹور', grpMedicines: 'ادویات', grpManage: 'انتظام',
+    nav_dashboard: 'ڈیش بورڈ', nav_dashboard_short: 'ہوم', nav_pos: 'نیا بل', nav_pos_short: 'فروخت', nav_invoices: 'بل',
+    nav_customers: 'گاہک', nav_medicines: 'ادویات', nav_medicines_short: 'ادویات', nav_finder: 'علاج تلاش', nav_inventory: 'اسٹاک', nav_inventory_short: 'اسٹاک',
+    nav_purchases: 'خریداری اور سپلائرز', nav_reports: 'رپورٹس', nav_sync: 'سنک اور بیک اپ', nav_settings: 'ترتیبات',
+    theme: 'تھیم', theme_light: 'روشن', theme_dark: 'تاریک', theme_reading: 'مطالعہ', language: 'زبان',
+
+    save: 'محفوظ کریں', cancel: 'منسوخ', confirm: 'تصدیق', delete: 'حذف کریں', edit: 'ترمیم', clear: 'صاف کریں', remove: 'ہٹائیں', print: 'پرنٹ',
+    all: 'سب', custom: 'اپنی', viewAll: 'سب دیکھیں', showMore: 'مزید دکھائیں', areYouSure: 'کیا آپ کو یقین ہے؟', saved: 'محفوظ ہو گیا', deleted: 'حذف ہو گیا',
+    typeToConfirm: 'تصدیق کے لیے {word} لکھیں', notFound: 'نہیں ملا', never: 'کبھی نہیں', off: 'بند', daily: 'روزانہ', weekly: 'ہفتہ وار', monthly: 'ماہانہ',
+    errRequired: 'یہ خانہ ضروری ہے', errNumber: 'درست عدد لکھیں', errMin: 'کم از کم {min} ہونا چاہیے', errQty: 'مقدار صفر سے زیادہ ہونی چاہیے',
+    errLoad: 'یہ صفحہ نہیں کھل سکا', commaSep: 'کوما سے الگ کریں', onePerLine: 'ہر سطر میں ایک', typeToSearch: 'تلاش کے لیے لکھیں',
+
+    greet: 'خوش آمدید', greetName: 'خوش آمدید، {name}', todaySalesCount: 'آج کی فروخت، {n} بل', newInvoice: 'نیا بل', addProduct: 'پراڈکٹ شامل کریں',
+    monthSales: 'اس مہینے', nInvoices: '{n} بل', customerDues: 'گاہکوں کا بقایا', nCustomers: '{n} گاہک', lowStock: 'کم اسٹاک',
+    nProducts: 'کل {n} پراڈکٹس میں سے', expiringSoon: 'میعاد ختم ہونے والی', within90: '90 دن کے اندر', recentInvoices: 'حالیہ بل', needsAttention: 'توجہ طلب',
+    noInvoicesYet: 'ابھی کوئی بل نہیں', noInvoicesHint: 'آپ کی فروخت یہاں نظر آئے گی۔', allGood: 'اسٹاک ٹھیک ہے', allGoodHint: 'کوئی چیز کم یا میعاد کے قریب نہیں۔',
+    backupDue: 'آخری بیک اپ یا سنک {date} کو ہوا تھا۔ ایک کاپی محفوظ کریں تاکہ ڈیوائس خراب ہونے پر ریکارڈ ضائع نہ ہو۔',
+    backupNever: 'آپ نے ابھی تک بیک اپ نہیں لیا۔ ایک کاپی محفوظ کریں تاکہ ڈیوائس خراب ہونے پر ریکارڈ ضائع نہ ہو۔', backupNow: 'ابھی بیک اپ لیں',
+    noSeed: 'ادویات کی لائبریری انسٹال نہیں، اس لیے فہرست اور علاج تلاش خالی ہیں۔ آپ اپنی ادویات شامل کر سکتے ہیں۔',
+    expired: 'میعاد ختم', expires: 'میعاد {m}', stockN: 'اسٹاک {n}', walkIn: 'عام گاہک',
+
+    searchMedicines: 'ادویات تلاش کریں', searchMedicinesPh: 'نام، مخفف، استعمال یا اردو میں تلاش کریں', addMedicine: 'دوا شامل کریں', editMedicine: 'دوا میں ترمیم',
+    filterByType: 'قسم کے لحاظ سے', nMedicines: '{n} ادویات', noMatch: 'کچھ نہیں ملا', noMatchMedHint: 'چھوٹا لفظ آزمائیں یا قسم کا فلٹر ہٹائیں۔',
+    noMedicines: 'ابھی کوئی دوا نہیں', noMedicinesHint: 'اپنی لائبریری شروع کرنے کے لیے دوا شامل کریں۔', inStockN: 'اسٹاک میں: {n}', medicineDetails: 'دوا',
+    usesEn: 'استعمال (انگریزی)', usesUr: 'استعمال (اردو)', inYourStock: 'آپ کے اسٹاک میں', notInStock: 'ابھی اسٹاک میں نہیں۔', addToInventory: 'اسٹاک میں شامل کریں',
+    resetToDefault: 'لائبریری والی حالت بحال کریں', resetMedMsg: 'اس دوا میں آپ کی تبدیلیاں ہٹا کر لائبریری والی معلومات دوبارہ دکھائی جائیں گی۔',
+    deleteMedicine: 'دوا حذف کریں', deleteMedMsg: '{name} کو اپنی ادویات سے حذف کریں؟ اسٹاک میں موجود پراڈکٹس برقرار رہیں گی۔',
+    type_single: 'سنگل ریمیڈی', 'type_mother-tincture': 'مدر ٹنکچر', type_biochemic: 'بائیو کیمک', 'type_bach-flower': 'باخ فلاور', type_patent: 'پیٹنٹ / مرکب',
+    f_name: 'نام', f_abbr: 'مخفف', f_nameUr: 'اردو نام', f_type: 'قسم', f_potencies: 'طاقتیں (پوٹینسی)', f_keynotes: 'اہم علامت', f_tags: 'تلاش کے الفاظ',
+    disclaimer: 'روایتی ہومیوپیتھک استعمالات صرف معلومات کے لیے ہیں — یہ کسی مستند ڈاکٹر کے مشورے کا متبادل نہیں۔',
+
+    finderIntro: 'کوئی علامت یا بیماری اردو یا انگریزی میں لکھیں اور اس کے لیے روایتی طور پر استعمال ہونے والی ادویات دیکھیں۔', searchSymptom: 'علامت تلاش کریں',
+    finderPh: 'مثلاً بخار، کھانسی، fever, headache', browseByGroup: 'گروپ کے لحاظ سے دیکھیں', noConditions: 'کوئی بیماری موجود نہیں',
+    alsoMentioned: 'دیگر ادویات جن میں اس کا ذکر ہے', remediesMentioning: 'ادویات جن میں “{q}” کا ذکر ہے', notStocked: 'اسٹاک میں نہیں',
+    noRemedyFound: '“{q}” کے لیے کچھ نہیں ملا', noRemedyHint: 'ایک آسان لفظ آزمائیں، جیسے “کھانسی”، “درد” یا “cough”۔',
+    'grp_General': 'عمومی', 'grp_Head & Mind': 'سر اور ذہن', 'grp_Eyes/Ear/Nose/Throat': 'آنکھ، کان، ناک، گلا', 'grp_Respiratory': 'نظامِ تنفس',
+    'grp_Digestive': 'نظامِ ہاضمہ', 'grp_Urinary': 'پیشاب کی نالی', 'grp_Skin & Hair': 'جلد اور بال', 'grp_Joints & Muscles': 'جوڑ اور پٹھے',
+    "grp_Women's Health": 'خواتین کی صحت', 'grp_Children': 'بچے', 'grp_Injuries & First Aid': 'چوٹ اور ابتدائی طبی امداد', 'grp_Sleep & Nerves': 'نیند اور اعصاب',
+
+    searchProducts: 'پراڈکٹ تلاش کریں', searchProductsPh: 'نام، پوٹینسی، برانڈ یا بارکوڈ', allForms: 'تمام اقسام', allBrands: 'تمام برانڈز',
+    inv_all: 'سب', inv_low: 'کم اسٹاک', inv_expiring: '90 دن میں میعاد ختم', inv_out: 'ختم شدہ', items: 'اشیاء', unitsInStock: 'اسٹاک میں تعداد',
+    valueAtCost: 'قیمتِ خرید پر مالیت', valueAtSale: 'قیمتِ فروخت پر مالیت', product: 'پراڈکٹ', products: 'پراڈکٹس', stock: 'اسٹاک',
+    noMatchInvHint: 'کوئی اور لفظ آزمائیں یا فلٹر ہٹائیں۔', noProducts: 'ابھی اسٹاک میں کوئی پراڈکٹ نہیں', noProductsHint: 'جو آپ بیچتے ہیں وہ شامل کریں، یا لائبریری سے دوا چن کر اسٹاک میں ڈالیں۔',
+    browseMedicines: 'ادویات دیکھیں', editProduct: 'پراڈکٹ میں ترمیم', deleteProduct: 'پراڈکٹ حذف کریں', deleteProductMsg: '{name} حذف کریں؟ پرانے بلوں میں اس کا ریکارڈ رہے گا۔',
+    productAdded: '{name} اسٹاک میں شامل ہو گئی',
+    f_medicine: 'دوا (لائبریری سے)', f_medicinePh: 'دوا کا نام لکھنا شروع کریں', f_medicineHint: 'اختیاری۔ اس سے پراڈکٹ کے استعمالات جڑ جاتے ہیں۔',
+    f_productName: 'پراڈکٹ کا نام', f_potency: 'پوٹینسی', f_form: 'شکل', f_brand: 'برانڈ', f_packSize: 'پیک سائز', f_salePrice: 'قیمتِ فروخت', f_costPrice: 'قیمتِ خرید',
+    f_stock: 'اسٹاک میں مقدار', f_reorder: 'دوبارہ منگوانے کی حد', f_reorderHint: 'اتنی یا کم مقدار پر کم اسٹاک دکھایا جائے گا', f_expiry: 'میعاد', f_batch: 'بیچ نمبر',
+    f_barcode: 'بارکوڈ', f_rack: 'ریک / شیلف', f_notes: 'نوٹ', f_phone: 'فون', f_address: 'پتہ',
+    form_Dilution: 'ڈائلوشن', 'form_Mother Tincture': 'مدر ٹنکچر', 'form_Globules/Pills': 'گولیاں (گلوبیولز)', form_Tablets: 'ٹیبلٹس',
+    'form_Biochemic Tablets': 'بائیو کیمک ٹیبلٹس', form_Drops: 'قطرے', form_Ointment: 'مرہم', form_Syrup: 'شربت', form_Oil: 'تیل', form_Other: 'دیگر',
+
+    posSearchPh: 'پراڈکٹ تلاش یا اسکین کریں', posKeysHint: '↑ ↓ سے چنیں اور Enter سے شامل کریں۔ نئے بل کے لیے Ctrl+N دبائیں۔', cart: 'بل',
+    customer: 'گاہک', quickAddCustomer: 'نیا گاہک شامل کریں', cartEmpty: 'ابھی کوئی چیز نہیں', cartEmptyHint: 'تلاش کر کے پراڈکٹس شامل کریں۔',
+    posNoProducts: 'فروخت سے پہلے اسٹاک میں پراڈکٹس شامل کریں۔', outOfStock: 'اسٹاک ختم', decrease: 'کم کریں', increase: 'بڑھائیں',
+    qty: 'تعداد', price: 'قیمت', disc: 'رعایت', lineDiscount: 'سطر پر رعایت', subtotal: 'ذیلی کل', invoiceDiscount: 'رعایت', taxN: 'ٹیکس ({n}%)',
+    total: 'کل', paymentMethod: 'ادائیگی کا طریقہ', paid: 'ادا شدہ', due: 'بقایا', notesPh: 'بل پر اختیاری نوٹ', savePrint: 'محفوظ اور پرنٹ',
+    clearCart: 'یہ بل صاف کریں؟', clearCartMsg: 'موجودہ بل سے تمام اشیاء ہٹا دی جائیں گی۔',
+    notEnoughStock: '{name} اسٹاک میں صرف {n} ہے', invoiceSaved: 'بل {no} محفوظ ہو گیا', productMissing: '{name} اب اسٹاک میں نہیں',
+    dueNeedsCustomer: 'بقایا رقم درج کرنے کے لیے گاہک منتخب کریں۔',
+    pay_Cash: 'نقد', pay_Card: 'کارڈ', pay_JazzCash: 'جاز کیش', pay_EasyPaisa: 'ایزی پیسہ', pay_Bank: 'بینک ٹرانسفر', pay_Credit: 'ادھار',
+
+    searchInvoices: 'بل تلاش کریں', searchInvoicesPh: 'بل نمبر، گاہک یا چیز', from: 'سے', to: 'تک', status: 'حالت', allStatuses: 'تمام',
+    status_paid: 'ادا شدہ', status_partial: 'جزوی ادا', status_unpaid: 'غیر ادا شدہ', status_void: 'منسوخ', invoiceNo: 'بل', date: 'تاریخ',
+    voidInvoice: 'بل منسوخ کریں', voidMsg: '{no} منسوخ کریں؟ اس کی اشیاء اسٹاک میں واپس آ جائیں گی اور گاہک کا بقایا ہٹ جائے گا۔',
+    invoiceVoided: 'بل {no} منسوخ ہو گیا', voidedOn: 'یہ بل {date} کو منسوخ ہوا۔ اسٹاک واپس کر دیا گیا۔', printFailed: 'یہاں پرنٹ دستیاب نہیں۔',
+
+    addCustomer: 'گاہک شامل کریں', editCustomer: 'گاہک میں ترمیم', searchCustomers: 'گاہک تلاش کریں', searchCustomersPh: 'نام، فون یا پتہ',
+    noCustomers: 'ابھی کوئی گاہک نہیں', noCustomersHint: 'مستقل گاہکوں کو محفوظ کریں تاکہ ان کی خریداری اور بقایا معلوم رہے۔', balance: 'بقایا',
+    deleteCustomer: 'گاہک حذف کریں', deleteCustomerMsg: '{name} حذف کریں؟ ان کے پرانے بل برقرار رہیں گے۔', balanceDue: 'واجب الادا', totalPurchases: 'کل خریداری',
+    purchaseHistory: 'خریداری کی تاریخ', payments: 'وصول شدہ ادائیگیاں', noPayments: 'کوئی ادائیگی درج نہیں', recordPayment: 'ادائیگی درج کریں', amount: 'رقم',
+    paymentRecorded: '{amt} کی ادائیگی درج ہو گئی', nItems: '{n} اشیاء',
+
+    purchases: 'خریداری', suppliers: 'سپلائرز', newPurchase: 'نئی خریداری', addSupplier: 'سپلائر شامل کریں', editSupplier: 'سپلائر میں ترمیم', deleteSupplier: 'سپلائر حذف کریں',
+    number: 'نمبر', supplier: 'سپلائر', noSupplier: 'کوئی سپلائر نہیں', addSupplierHint: 'سپلائرز والے حصے میں سپلائر شامل کریں۔', totalPurchased: 'کل خریداری',
+    noPurchases: 'ابھی کوئی خریداری نہیں', noPurchasesHint: 'خریدا گیا مال درج کریں۔ محفوظ کرنے پر اسٹاک بڑھ جاتا ہے۔', noSuppliers: 'ابھی کوئی سپلائر نہیں',
+    noSuppliersHint: 'جن ڈسٹری بیوٹرز سے آپ خریدتے ہیں انہیں شامل کریں۔', addLine: 'سطر شامل کریں', updateCost: 'پراڈکٹ کی قیمتِ خرید اپ ڈیٹ کریں', savePurchase: 'خریداری محفوظ کریں', cost: 'قیمتِ خرید',
+    pickProduct: 'سطر {n}: فہرست سے پراڈکٹ چنیں', addAtLeastOne: 'کم از کم ایک پراڈکٹ شامل کریں', addProductsFirst: 'پہلے اسٹاک میں پراڈکٹس شامل کریں۔',
+    purchaseSaved: 'خریداری {no} محفوظ، اسٹاک اپ ڈیٹ ہو گیا', voidPurchase: 'خریداری منسوخ کریں', voidPurchaseMsg: 'اس خریداری کی مقدار اسٹاک سے کم کر دی جائے گی۔',
+    purchaseVoided: 'یہ خریداری منسوخ ہو چکی ہے۔',
+
+    dateRange: 'مدت', range_today: 'آج', range_7d: '7 دن', range_30d: '30 دن', range_month: 'اس مہینے', range_custom: 'اپنی مرضی',
+    sales: 'فروخت', avgSale: 'اوسط بل', nItemsSold: '{n} اشیاء فروخت', collected: 'وصولی', dueCreated: 'غیر ادا شدہ', estProfit: 'مجموعی منافع',
+    estProfitHint: 'موجودہ قیمتِ خرید کے مطابق', salesByDay: 'روزانہ فروخت', salesByHour: 'گھنٹہ وار فروخت', peak: 'سب سے زیادہ', salesChartAria: 'منتخب مدت میں فروخت کا چارٹ',
+    topProducts: 'سب سے زیادہ بکنے والی', revenue: 'آمدنی', noSalesInRange: 'اس مدت میں کوئی فروخت نہیں', stockValue: 'اسٹاک کی مالیت', lowStockN: '{n} کم اسٹاک',
+    potentialMargin: 'متوقع منافع', exportCsv: 'اسپریڈشیٹ (CSV) میں ایکسپورٹ', csvSales: 'فروخت', csvItems: 'فروخت شدہ اشیاء', csvStock: 'اسٹاک', exported: 'فائل محفوظ ہو گئی',
+
+    s_store: 'اسٹور کی تفصیل', s_storeName: 'اسٹور کا نام', s_ownerName: 'مالک کا نام', s_invoices: 'بل اور رقم', s_currency: 'کرنسی کی علامت', s_taxRate: 'ٹیکس کی شرح (%)',
+    s_prefixHint: 'ایک سے زیادہ ڈیوائس استعمال کر رہے ہیں؟ ہر ایک کا الگ سابقہ رکھیں (مثلاً INV-PC-، INV-MOB-) تاکہ بل نمبر آپس میں نہ ٹکرائیں۔ سابقہ اور گنتی سنک میں منتقل نہیں ہوتے۔',
+    s_prefix: 'بل نمبر کا سابقہ', s_nextNo: 'اگلا بل نمبر', s_paper: 'پرنٹ کاغذ کا سائز', s_thermal: '80 ملی میٹر رسید پرنٹر', s_backupRemind: 'بیک اپ کی یاد دہانی',
+    s_footer: 'بل کے نیچے تحریر', saveSettings: 'ترتیبات محفوظ کریں', settingsSaved: 'ترتیبات محفوظ ہو گئیں', s_appearance: 'ظاہری شکل', s_data: 'اس ڈیوائس پر ڈیٹا',
+    deviceId: 'ڈیوائس آئی ڈی', lastSync: 'آخری سنک', lastBackup: 'آخری بیک اپ', storage: 'اسٹوریج', storagePersistent: 'خودکار صفائی سے محفوظ',
+    storageBestEffort: 'جگہ کم ہونے پر سسٹم صاف کر سکتا ہے۔ باقاعدگی سے بیک اپ لیں۔', storageUnknown: 'معلوم نہیں', records: 'ریکارڈ',
+    seedData: 'ادویات کی لائبریری', seedCounts: '{m} ادویات، {c} بیماریاں', openSync: 'سنک اور بیک اپ کھولیں', dangerZone: 'تمام ڈیٹا مٹائیں',
+    eraseHint: 'اس ڈیوائس سے تمام پراڈکٹس، بل، گاہک اور ترتیبات ہٹا دیتا ہے۔ ضرورت ہو تو پہلے بیک اپ لیں۔', eraseAll: 'تمام ڈیٹا مٹائیں',
+    eraseMsg: 'اس ڈیوائس پر محفوظ سب کچھ حذف ہو جائے گا۔ یہ واپس نہیں ہو سکتا۔', erased: 'تمام ڈیٹا مٹا دیا گیا',
+    store_medicines: 'اپنی ادویات', store_products: 'پراڈکٹس', store_customers: 'گاہک', store_suppliers: 'سپلائرز', store_invoices: 'بل',
+    store_purchases: 'خریداری', store_settings: 'ترتیبات',
+
+    syncIntro: 'انٹرنیٹ کے بغیر فون اور کمپیوٹر کے درمیان ڈیٹا منتقل کریں۔ ایک ڈیوائس متحرک QR کوڈ دکھاتی ہے اور دوسری اسے اسکین کرتی ہے۔ ایک جیسے ریکارڈ میں جو بعد میں بدلا گیا وہی رہتا ہے۔',
+    sync_send: 'QR سے بھیجیں', sync_receive: 'QR سے وصول کریں', sync_file: 'بیک اپ فائل', whatToSend: 'کیا بھیجنا ہے',
+    sendAll: 'تمام ڈیٹا', sendAllHint: 'اس ڈیوائس کا سب کچھ', sendChanges: 'آخری سنک کے بعد کی تبدیلیاں', sinceDate: '{date} کے بعد بدلا گیا', neverSynced: 'پہلے سنک کے بعد دستیاب',
+    makeQr: 'QR کوڈ دکھائیں', nothingToSend: 'آخری سنک کے بعد کچھ نہیں بدلا۔', qrStats: '{records} ریکارڈ، {kb} KB، {n} فریم', uncompressed: '(بغیر کمپریشن)',
+    qrTooBig: 'فریم بہت زیادہ ہیں۔ بڑے ڈیٹا کے لیے بیک اپ فائل جلدی رہتی ہے۔', qrAria: 'آپ کے ڈیٹا کا متحرک QR کوڈ',
+    prevFrame: 'پچھلا فریم', nextFrame: 'اگلا فریم', pause: 'روکیں', play: 'چلائیں', speed: 'رفتار', speedFast: 'تیز', speedNormal: 'عام', speedSlow: 'آہستہ', speedVerySlow: 'بہت آہستہ',
+    frameOf: 'فریم {i} از {n}', qrHowTo: 'دوسری ڈیوائس پر سنک کھولیں، QR سے وصول کریں چنیں اور کیمرہ یہاں رکھیں۔ چھوٹے ہوئے فریم اگلے چکر میں مل جائیں گے۔',
+    markSynced: 'ہو گیا، سنک شدہ نشان لگائیں', markedSynced: 'سنک شدہ نشان لگ گیا',
+    startCamera: 'کیمرہ شروع کریں', stopCamera: 'کیمرہ بند کریں', scanImage: 'تصویر سے اسکین', waitingFrames: 'QR فریمز کا انتظار', receiving: 'وصول ہو رہا ہے', decoding: 'پڑھا جا رہا ہے',
+    framesOf: '{n} میں سے {got} فریم', receiveHint: 'اسکرین سے تقریباً 20 سے 30 سینٹی میٹر دور ساکن رکھیں۔ فریم کسی بھی ترتیب میں آ سکتے ہیں۔',
+    newSession: 'ایک مختلف QR منتقلی ملی۔ اسی سے دوبارہ شروع کیا جا رہا ہے۔', noQrInImage: 'اس تصویر میں HomeoStore کا QR کوڈ نہیں ملا۔',
+    errInsecure: 'کیمرہ صرف محفوظ صفحے (https یا localhost) پر چلتا ہے۔ ایپ http://localhost:47811 یا انسٹال شدہ ایپ سے کھولیں، یا “تصویر سے اسکین” استعمال کریں۔',
+    errNoCamera: 'اس ڈیوائس پر کیمرہ نہیں ملا۔ “تصویر سے اسکین” استعمال کریں۔',
+    errCamDenied: 'کیمرے کی اجازت نہیں دی گئی۔ براؤزر یا سسٹم کی ترتیبات میں اس ایپ کو کیمرے کی اجازت دیں، پھر دوبارہ کوشش کریں۔',
+    errCamGeneric: 'کیمرہ شروع نہیں ہو سکا۔', errDecode: 'موصول شدہ ڈیٹا پڑھا نہیں جا سکا۔', errNoDecompress: 'یہ براؤزر کمپریس شدہ ڈیٹا نہیں کھول سکتا۔ اسے اپ ڈیٹ کریں یا بیک اپ فائل استعمال کریں۔',
+    errNotHomeo: 'یہ HomeoStore کا ڈیٹا نہیں ہے۔', errBadFile: 'یہ فائل بحال نہیں ہو سکی۔',
+    readyToMerge: 'ملانے کے لیے تیار', fromDevice: 'ڈیوائس {id} سے، {date} کو ایکسپورٹ', data: 'ڈیٹا', newRecords: 'نئے', updatedRecords: 'اپ ڈیٹ', unchanged: 'بغیر تبدیلی',
+    mergeRule: 'جو ریکارڈ بعد میں بدلا گیا وہ پرانے کی جگہ لے گا۔ اس ڈیوائس کی تھیم، زبان اور بل نمبر کی ترتیب نہیں بدلے گی۔', merge: 'اس ڈیوائس میں ملائیں', mergedN: '{n} ریکارڈ ملا دیے گئے',
+    backupTitle: 'بیک اپ محفوظ کریں', backupHint: 'سب کچھ ایک فائل میں ڈاؤن لوڈ کریں۔ اسے یو ایس بی، ای میل یا کلاؤڈ میں رکھیں۔', downloadBackup: 'بیک اپ ڈاؤن لوڈ کریں',
+    shareBackup: 'بیک اپ شیئر کریں', backupSaved: 'بیک اپ محفوظ ہو گیا', shareFailed: 'شیئر مکمل نہیں ہوا۔',
+    restoreTitle: 'فائل سے بحال کریں', restoreHint: 'HomeoStore کی بیک اپ فائل چنیں۔ ملانے سے پہلے آپ دیکھ سکیں گے کہ کیا بدلے گا۔', chooseFile: 'بیک اپ فائل چنیں'
+  };
+
+  var I18N = {
+    lang: 'en',
+    dict: { en: en, ur: ur },
+    t: function (key, vars) {
+      var d = I18N.dict[I18N.lang] || en;
+      var s = vars && Number(vars.n) === 1 && (d[key + '_one'] || (I18N.lang === 'en' && en[key + '_one'])) || d[key];
+      if (s == null) s = en[key];
+      if (s == null) return '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+      return s;
+    },
+    setLang: function (l) {
+      I18N.lang = l === 'ur' ? 'ur' : 'en';
+      var d = document.documentElement;
+      d.setAttribute('lang', I18N.lang);
+      d.setAttribute('dir', I18N.lang === 'ur' ? 'rtl' : 'ltr');
+      return I18N.lang;
+    }
+  };
+  window.I18N = I18N;
+  window.t = I18N.t;
+})();

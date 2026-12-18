@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-android/
+out/
+*.dmg
+*.exe
+*.blockmap
+*.AppImage
+
+# Android build outputs / local config
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.iml
+
+# Signing keys — never commit
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*

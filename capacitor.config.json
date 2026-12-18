@@ -1,0 +1,13 @@
+{
+  "appId": "com.homeostore.app",
+  "appName": "HomeoStore",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
