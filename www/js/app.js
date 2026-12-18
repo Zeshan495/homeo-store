@@ -575,8 +575,9 @@
     var banner = '';
     // Soft, single-line note: only when this device has never been backed up or synced.
     var lastSafe = Math.max(Number(s.lastBackupAt) || 0, Number(s.lastSyncAt) || 0);
-    if (!lastSafe && (inv.length || products.length || customers.length)) {
-      banner = '<a class="soft-note" href="#/sync">' + icon('download', 'sm') + '<span>' + esc(t('backupNever')) + '</span></a>';
+    if (!lastSafe && !s.backupNoteClosed && (inv.length || products.length || customers.length)) {
+      banner = '<div class="soft-note" id="backup-note"><a href="#/sync">' + icon('download', 'sm') + '<span>' + esc(t('backupNever')) + '</span></a>' +
+        '<button type="button" class="soft-note-close" id="backup-note-close" aria-label="' + esc(t('close')) + '" title="' + esc(t('close')) + '">' + icon('x', 'sm') + '</button></div>';
     }
     if (!S.meds.length) {
       banner += '<div class="banner info">' + icon('leaf') + '<div class="grow">' + esc(t('noSeed')) + '</div></div>';
@@ -622,6 +623,12 @@
       '</div>';
 
     $('#dash-add-product', root).addEventListener('click', function () { productForm(); });
+    var noteClose = $('#backup-note-close', root);
+    if (noteClose) noteClose.addEventListener('click', function () {
+      var n = $('#backup-note', root); if (n) n.remove();
+      S.settings.backupNoteClosed = true;
+      DB.setSetting('backupNoteClosed', true);
+    });
     $$('[data-edit-product]', root).forEach(function (b) {
       b.addEventListener('click', async function () { productForm(await DB.get('products', b.getAttribute('data-edit-product'))); });
     });
