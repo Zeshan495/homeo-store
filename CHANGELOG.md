@@ -4,14 +4,11 @@ All notable changes to HomeoStore. Versions follow [Semantic Versioning](https:/
 
 ## [Unreleased]
 
-### Added
-- **Settings → App updates**: check GitHub Releases and update in place on Windows, macOS and Android (data is kept).
-- Dashboard shows the full store name above today's sales.
-- Soft, closable dashboard note until the first backup.
-
 ## [1.0.0] — 2026-12-18
 
 ### Added
+- **Settings → App updates**: check for new versions and update in place on Windows, macOS and Android (data is kept).
+- Dashboard shows the full store name above today's sales, and a soft, closable note until the first backup.
 - Medicines library: 235 remedies (single, mother tinctures, 12 biochemic salts, Bach flowers, patent items) with uses in English and Urdu.
 - Remedy finder: 118 conditions in 12 groups, searchable in English or Urdu, with in-stock indicator.
 - Inventory with potency, form, brand, batch, expiry, reorder level, low-stock and expiry alerts.

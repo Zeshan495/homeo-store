@@ -19,7 +19,8 @@
     "icons": "node scripts/make-icons.js",
     "version": "node scripts/write-version.js && git add www/js/version.js",
     "prestart": "node scripts/write-version.js",
-    "postinstall": "node scripts/write-version.js"
+    "postinstall": "node scripts/write-version.js",
+    "release": "bash scripts/release.sh"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

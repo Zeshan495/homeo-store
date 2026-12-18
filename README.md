@@ -253,18 +253,28 @@ Android needs JDK 21 + Android SDK (Android Studio installs both); `npm run andr
 
 ## 🚀 Publishing a release
 
-Every push to `main` builds Windows, macOS and Android in **[GitHub Actions](https://github.com/Zeshan495/homeo-store/actions)** (download from the run's *Artifacts*). To publish a **Release** that everyone can download:
+One command does everything: checks the code, bumps the version, updates `CHANGELOG.md`, writes the release notes, commits, tags, pushes, and waits until GitHub has built the Windows, macOS and Android installers.
 
 ```bash
-# 1. Write what changed at the top of CHANGELOG.md (and RELEASE_NOTES.md if you like)
-# 2. Bump the version, commit, tag and push in one go:
-npm version patch          # 1.0.0 → 1.0.1   (minor: 1.1.0, major: 2.0.0)
-git push --follow-tags
+npm run release            # 1.0.0 → 1.0.1   (the very first time it publishes 1.0.0)
+npm run release minor      # 1.0.1 → 1.1.0
+npm run release major      # 1.1.0 → 2.0.0
+npm run release 1.4.0      # exact version
+npm run release -- --dry   # preview only
 ```
 
-The workflow builds all three platforms and creates the release **"HomeoStore v1.0.1"** with the installers attached. Watch it with `gh run watch`.
+**Before releasing**, add a line or two under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md). That text becomes the "What's new" of the release and is shown inside the apps under **Settings → App updates**.
 
-Android version codes increase automatically with each build, so phones accept every new APK as an update.
+```markdown
+## [Unreleased]
+
+### Added
+- Customer birthday reminders
+### Fixed
+- Receipt printing on 80 mm printers
+```
+
+The script stops safely if you have uncommitted changes, aren't on `main`, or the version already exists. If a build fails it shows the command to see the log. Every push to `main` also builds installers you can download from the run's **Artifacts** for testing before you release.
 
 <details>
 <summary><b>🔐 Optional: sign the Android app with your own key</b></summary>

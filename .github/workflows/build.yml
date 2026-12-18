@@ -19,6 +19,8 @@ env:
 jobs:
   windows:
     name: Windows (NSIS x64)
+    # Release commits are built by their tag push; skip the duplicate main-branch build.
+    if: ${{ !(github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'Release v')) }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
@@ -39,6 +41,8 @@ jobs:
 
   macos:
     name: macOS (DMG x64 + arm64)
+    # Release commits are built by their tag push; skip the duplicate main-branch build.
+    if: ${{ !(github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'Release v')) }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
@@ -59,6 +63,8 @@ jobs:
 
   android:
     name: Android (APK)
+    # Release commits are built by their tag push; skip the duplicate main-branch build.
+    if: ${{ !(github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'Release v')) }}
     runs-on: ubuntu-latest
     env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
