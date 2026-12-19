@@ -4,6 +4,11 @@ All notable changes to HomeoStore. Versions follow [Semantic Versioning](https:/
 
 ## [Unreleased]
 
+### Added
+- **Bigger medicine library: 315 remedies** (was 235): 38 more classical single remedies (e.g. Arum triphyllum, Corallium, Mercurius iodatus flavus/ruber, Picric acid, Tellurium, Lachnanthes, Chimaphila, Zincum valerianicum), 12 more mother tinctures (e.g. Brahmi/Bacopa, Ginkgo, Fucus, Phytolacca Berry, Cascara, Tribulus, Valeriana) and **all 38 Bach flower remedies**.
+- **Remedy finder: 218 conditions** (was 118) in English and Urdu, e.g. tinnitus, ringworm, uric acid, stage fright, altitude sickness, varicose veins, growing pains, sinus headache, tooth extraction, hot flushes, burnout.
+- More remedy suggestions for existing conditions (average 4.8 per condition).
+
 ## [1.0.1] — 2026-12-19
 
 ### Fixed
