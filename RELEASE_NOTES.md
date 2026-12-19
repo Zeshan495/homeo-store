@@ -1,7 +1,7 @@
-## ✨ What’s new in 1.0.4
+## ✨ What’s new in 1.0.5
 
 #### Added
-- **Pregnancy & childbirth** section in the remedy finder (حمل اور زچگی, 20 conditions in English and Urdu): heartburn, constipation, piles, varicose veins, back pain, leg cramps, swollen feet, sleeplessness, anxiety, frequent urination and dark facial patches in pregnancy; soreness, afterpains, weakness, hair fall and low mood after delivery; sore nipples, hard painful breasts and low milk while breastfeeding. A red notice reminds users to check with a doctor or midwife and lists warning signs that need urgent care. Emergencies (bleeding, miscarriage, labour, breech, high blood pressure) are deliberately not listed.
+- **Pharmacy (English) medicines in the remedy finder** (فارمیسی کی دوائیں): below the homeopathic remedies, suitable over-the-counter medicines (44, e.g. paracetamol, ORS, antacids, antihistamines, clotrimazole) with Urdu, cautions, child/pregnancy badges and an *In stock* badge — plus “When to see a doctor” warning signs for all 247 conditions. No doses; none for men's health or most pregnancy issues. Toggle in Settings → Remedy finder. New `scripts/validate-data.js` checks all seed data before each release.
 
 ## 📥 Download
 
