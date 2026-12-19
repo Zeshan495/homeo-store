@@ -8,7 +8,7 @@
   var VERSION = 1;
   var RECORD_STORES = ['medicines', 'products', 'customers', 'suppliers', 'invoices', 'purchases'];
   var ALL_STORES = RECORD_STORES.concat(['settings']);
-  var DEVICE_SETTINGS = ['theme', 'lang', 'deviceId', 'lastSyncAt', 'lastBackupAt', 'backupNoteClosed'];
+  var DEVICE_SETTINGS = ['theme', 'lang', 'deviceId', 'lastSyncAt', 'lastBackupAt', 'backupNoteClosed', 'showConventional'];
   /* Numbering is per device: importing another device's prefix/counter would make
    * both devices issue the same invoice numbers. Exported, but never imported. */
   var LOCAL_ONLY_SETTINGS = DEVICE_SETTINGS.concat(['invoicePrefix', 'nextInvoiceNo', 'nextPurchaseNo']);
@@ -28,7 +28,8 @@
     backupReminderDays: 7,
     lastSyncAt: 0,
     lastBackupAt: 0,
-    backupNoteClosed: false
+    backupNoteClosed: false,
+    showConventional: true
   };
 
   var dbPromise = null;

@@ -577,6 +577,55 @@ html[data-theme="reading"] .remedy-row .r-name { font-family: var(--font-serif);
 .remedy-row .ur ul { padding-inline-start: 0; padding-right: 16px; }
 .remedy-row .en ul { font-family: var(--font-ui); line-height: 1.5; }
 @media (max-width: 899px) { .remedy-row { grid-template-columns: 1fr auto; } .remedy-row .en, .remedy-row .ur { grid-column: 1 / -1; } .remedy-row .stock { grid-column: 2; grid-row: 1; } }
+
+/* Remedy finder: pharmacy (English / OTC) medicines + when to see a doctor */
+.conv { margin-top: 14px; }
+.conv-sum { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 8px 2px; min-height: 44px; border-radius: var(--r-sm); }
+.conv-sum::-webkit-details-marker { display: none; }
+.conv-sum::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(-45deg); transition: transform var(--dur) var(--ease); margin-inline-start: 2px; }
+html[dir="rtl"] .conv-sum::after { transform: rotate(135deg); }
+.conv[open] > .conv-sum::after, html[dir="rtl"] .conv[open] > .conv-sum::after { transform: rotate(45deg); }
+.conv-sum:focus-visible { outline: none; box-shadow: var(--focus); }
+.conv-sum svg.i { color: var(--accent-text); flex: none; }
+.conv-sum-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; min-width: 0; }
+.conv-sum::after { flex: none; }
+.conv-sum h3 { font-size: 1.02em; font-weight: 650; font-family: var(--font-display); margin: 0; }
+html[data-theme="reading"] .conv-sum h3 { font-family: var(--font-serif); }
+.conv-sum .ur { font-size: .98em; color: var(--ink-2); line-height: 1.9; }
+.conv-notice, .conv-amount, .conv-none { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; font-size: .84em; color: var(--ink-3); margin: 0 0 10px; }
+.conv-amount { margin: 8px 0 0; }
+.conv-none { font-size: .92em; padding: 12px 16px; background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+.conv-notice .ur, .conv-amount .ur, .conv-none .ur { line-height: 2; }
+.conv-row { display: grid; grid-template-columns: minmax(180px, 1.1fr) 1.4fr 1.2fr minmax(120px, auto); gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); align-items: start; }
+.conv-row:last-child { border-bottom: 0; }
+.conv-row .r-name { font-weight: 650; font-family: var(--font-display); }
+html[data-theme="reading"] .conv-row .r-name { font-family: var(--font-serif); }
+.conv-row .ur.flow { line-height: 2.4; padding-top: 6px; }
+.conv-row .c-meta { font-size: .8em; color: var(--ink-3); font-family: var(--font-ui); line-height: 1.45; margin-top: 2px; }
+.conv-row .c-for { margin: 0 0 6px; font-size: .92em; color: var(--ink); }
+.conv-row .en .c-for { font-family: var(--font-ui); line-height: 1.45; }
+html[data-theme="reading"] .conv-row .en .c-for { font-family: var(--font-serif); }
+.conv-row .c-caut { margin: 0; padding-inline-start: 16px; font-size: .8em; color: var(--ink-3); }
+.conv-row .en .c-caut { font-family: var(--font-ui); line-height: 1.45; }
+.conv-row .ur .c-caut { padding-inline-start: 0; padding-right: 16px; line-height: 2; }
+.conv-row .c-caut li + li { margin-top: 2px; }
+.conv-row .c-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.conv-row .c-badges .badge { white-space: normal; text-align: center; }
+.conv-selfcare { margin-top: 12px; }
+.conv-selfcare .sc-title { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; font-size: .86em; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.conv-selfcare .sc-title svg.i { color: var(--accent-text); }
+.conv-selfcare .sc-title .ur { font-weight: 400; line-height: 1.9; }
+.uses-cols.flat { margin-top: 0; background: var(--surface); font-size: .9em; }
+.doctor-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: var(--ink); }
+.doctor-note svg.i { color: var(--warn); flex: none; margin-top: 3px; }
+.doctor-note .dn-title { display: flex; flex-wrap: wrap; gap: 2px 14px; font-weight: 650; margin-bottom: 4px; color: var(--ink); }
+.doctor-note .dn-title .ur { font-weight: 400; margin-top: 0; line-height: 1.9; }
+.doctor-note .en { line-height: 1.55; }
+@media (max-width: 899px) {
+  .conv-row { grid-template-columns: 1fr auto; }
+  .conv-row > .en, .conv-row > .ur { grid-column: 1 / -1; }
+  .conv-row .c-badges { grid-column: 2; grid-row: 1; max-width: 46vw; }
+}
 .group-chips { margin-bottom: 18px; }
 
 /* ---------------- POS ---------------- */

@@ -851,6 +851,71 @@
       '</div>';
     }
 
+    /* ---- pharmacy (English / OTC) medicines + "when to see a doctor" (data/conventional.js) ---- */
+    var CONV = window.SEED_CONVENTIONAL || null;
+    var showConv = !!CONV && !(S.settings && S.settings.showConventional === false);
+    var productNames = products.filter(function (p) { return !p.deleted && p.name; }).map(function (p) { return String(p.name).toLowerCase(); });
+    var convStockCache = {};
+    function convInStock(id, m) {
+      if (id in convStockCache) return convStockCache[id];
+      var terms = (m.match && m.match.length ? m.match : [m.name.replace(/\s*\(.*?\)\s*/g, ' ').trim()].concat(m.brands || []))
+        .map(function (x) { return String(x).replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase(); }).filter(Boolean);
+      var res = terms.map(function (x) {
+        var e = x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp('(^|[^a-z0-9])' + e + (x.length <= 4 ? '($|[^a-z0-9])' : ''));
+      });
+      return (convStockCache[id] = productNames.some(function (n) { return res.some(function (re) { return re.test(n); }); }));
+    }
+    function convBadges(id, m) {
+      var b = [];
+      if (m.pregnancy === 'avoid') b.push('<span class="badge danger">' + esc(t('conv_notPreg')) + '</span>');
+      else if (m.pregnancy === 'ask-doctor') b.push('<span class="badge warn">' + esc(t('conv_askPreg')) + '</span>');
+      if (m.child === 'no') b.push('<span class="badge danger">' + esc(t('conv_notChild')) + '</span>');
+      else if (m.child === 'label-age') b.push('<span class="badge">' + esc(t('conv_childAge')) + '</span>');
+      else if (m.child === 'ok') b.push('<span class="badge">' + esc(t('conv_childOk')) + '</span>');
+      if (convInStock(id, m)) b.push('<span class="badge ok">' + icon('check', 'sm') + esc(t('conv_inStock')) + '</span>');
+      return b.join('');
+    }
+    function bothLang(key) {
+      return '<span class="en">' + esc(I18N.dict.en[key]) + '</span><span class="ur" lang="ur">' + esc(I18N.dict.ur[key]) + '</span>';
+    }
+    function convHTML(c, open) {
+      if (!showConv) return '';
+      var cc = CONV.conditions && CONV.conditions[c.id];
+      if (!cc) return '';
+      var rows = (cc.meds || []).map(function (x) {
+        var m = CONV.meds[x.id];
+        if (!m) return '';
+        return '<div class="conv-row" data-conv="' + esc(x.id) + '">' +
+          '<div class="c-main"><div class="r-name en">' + esc(m.name) + '</div>' +
+            (m.nameUr ? '<div class="ur flow small" lang="ur">' + esc(m.nameUr) + '</div>' : '') +
+            ((m.brands && m.brands.length) ? '<div class="c-meta en">' + esc(I18N.dict.en.conv_brands) + ' ' + esc(m.brands.join(', ')) + '</div>' : '') +
+            (m.form ? '<div class="c-meta en">' + esc(m.form) + '</div>' : '') + '</div>' +
+          '<div class="en"><p class="c-for">' + esc(x.forEn) + '</p><ul class="c-caut">' + (m.cautionsEn || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="ur" lang="ur"><p class="c-for">' + esc(x.forUr) + '</p><ul class="c-caut">' + (m.cautionsUr || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="c-badges">' + convBadges(x.id, m) + '</div>' +
+        '</div>';
+      }).join('');
+      var sc = (cc.selfCareEn && cc.selfCareEn.length) ?
+        '<div class="conv-selfcare"><div class="sc-title">' + icon('heart', 'sm') + bothLang('conv_selfCare') + '</div><div class="uses-cols flat">' +
+          '<div class="en"><ul>' + cc.selfCareEn.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="ur" lang="ur"><ul>' + (cc.selfCareUr || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>' +
+        '</div></div>' : '';
+      return '<details class="conv"' + (open ? ' open' : '') + '>' +
+          '<summary class="conv-sum">' + icon('pill', 'sm') + '<span class="conv-sum-t"><h3 class="en">' + esc(I18N.dict.en.conv_title) + '</h3><span class="ur" lang="ur">' + esc(I18N.dict.ur.conv_title) + '</span></span></summary>' +
+          (rows ?
+            '<p class="conv-notice">' + bothLang('conv_notice') + '</p>' +
+            '<div class="panel flush conv-list">' + rows + '</div>' +
+            '<p class="conv-amount">' + bothLang('conv_amount') + '</p>' :
+            '<p class="conv-none muted">' + bothLang('conv_none') + '</p>') +
+          sc +
+        '</details>' +
+        '<div class="disclaimer doctor-note" role="note">' + icon('alert', 'sm') + '<div class="grow">' +
+          '<div class="dn-title">' + bothLang('conv_doctor') + '</div>' +
+          '<div class="en">' + esc(cc.doctorEn) + '</div><div class="ur" lang="ur">' + esc(cc.doctorUr) + '</div>' +
+        '</div></div>';
+    }
+
     function draw() {
       var q = st.q.trim();
       if (!q) {
@@ -871,11 +936,14 @@
       if (exact.length) matchedConds = exact;
       var shown = {};
       var html = '';
-      matchedConds.slice(0, 8).forEach(function (c) {
+      var blocks = matchedConds.slice(0, 8);
+      blocks.forEach(function (c, bi) {
         var meds = (c.remedies || []).map(function (id) { return S.medById[id]; }).filter(Boolean);
+        var convOpen = blocks.length <= 2 || bi === 0 || norm(c.en) === nq || norm(c.ur) === nq;
         meds.forEach(function (m) { shown[m.id] = 1; });
-        html += '<section class="cond-block"><div class="cond-title"><h2 class="en">' + esc(c.en) + '</h2><span class="ur" lang="ur">' + esc(c.ur) + '</span><span class="badge">' + esc(t('grp_' + c.group) || c.group) + '</span></div>' +
-          '<div class="panel flush">' + meds.map(function (m) { return remedyRow(m, exact.length ? '' : q); }).join('') + '</div></section>';
+        html += '<section class="cond-block" data-cond-block="' + esc(c.id) + '"><div class="cond-title"><h2 class="en">' + esc(c.en) + '</h2><span class="ur" lang="ur">' + esc(c.ur) + '</span><span class="badge">' + esc(t('grp_' + c.group) || c.group) + '</span></div>' +
+          '<div class="panel flush">' + meds.map(function (m) { return remedyRow(m, exact.length ? '' : q); }).join('') + '</div>' +
+          convHTML(c, convOpen) + '</section>';
       });
       if (matchedConds.slice(0, 8).some(function (c) { return c.group === PREGNANCY_GROUP; })) html = pregnancyNoteHTML() + html;
       var others = S.meds.filter(function (m) { return !shown[m.id] && matchesAll(m._hay, nq); }).slice(0, 40);
@@ -1915,6 +1983,9 @@
           '<div class="field"><span class="label">' + esc(t('theme')) + '</span><div class="row" role="group" aria-label="' + esc(t('theme')) + '">' + THEMES.map(function (x) { return '<button class="chip" type="button" data-theme-set="' + x.id + '" aria-pressed="' + (currentTheme() === x.id) + '">' + icon(x.ic, 'sm') + esc(t('theme_' + x.id)) + '</button>'; }).join('') + '</div></div>' +
           '<div class="field"><span class="label">' + esc(t('language')) + '</span><div class="row" role="group" aria-label="' + esc(t('language')) + '"><button class="chip" type="button" data-lang="en" aria-pressed="' + !isUr() + '"><span class="en">English</span></button><button class="chip" type="button" data-lang="ur" aria-pressed="' + isUr() + '"><span class="ur" lang="ur" style="line-height:1.6">اردو</span></button></div></div>' +
         '</div></section>' +
+      (window.SEED_CONVENTIONAL ? '<section class="panel section"><h2 style="margin-bottom:6px">' + esc(t('s_finder')) + '</h2>' +
+        '<label class="check"><input type="checkbox" id="st-conv"' + (s.showConventional === false ? '' : ' checked') + '> <span>' + esc(t('s_showConv')) + '</span></label>' +
+        '<p class="muted small">' + esc(t('s_showConvHint')) + '</p></section>' : '') +
       '<section class="panel section" id="st-update"><h2 style="margin-bottom:12px">' + esc(t('upd_title')) + '</h2>' +
         '<div class="upd-head"><div><div class="upd-ver num">' + esc(t('upd_version', { v: (window.Updater && Updater.current) || window.APP_VERSION || '—' })) + '</div>' +
         '<div class="muted small">' + esc(t('plat_' + ((window.Updater && Updater.platform()) || 'web'))) + '</div></div>' +
@@ -1945,6 +2016,12 @@
     });
     $$('[data-lang]', root).forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); buildShell(); render(); });
+    });
+    var convBox = $('#st-conv', root);
+    if (convBox) convBox.addEventListener('change', async function () {
+      await DB.setSetting('showConventional', convBox.checked);
+      S.settings = await DB.getSettings();
+      toast(t('settingsSaved'));
     });
     root.addEventListener('click', function (e) { if (e.target.closest('[data-theme-set]')) setTimeout(function () { $$('[data-theme-set]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-theme-set') === currentTheme())); }); }, 0); });
     /* ---- in-app updates ---- */

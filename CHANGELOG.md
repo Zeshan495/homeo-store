@@ -4,6 +4,9 @@ All notable changes to HomeoStore. Versions follow [Semantic Versioning](https:/
 
 ## [Unreleased]
 
+### Added
+- **Pharmacy (English) medicines in the remedy finder** (فارمیسی کی دوائیں): below the homeopathic remedies, suitable over-the-counter medicines (44, e.g. paracetamol, ORS, antacids, antihistamines, clotrimazole) with Urdu, cautions, child/pregnancy badges and an *In stock* badge — plus “When to see a doctor” warning signs for all 247 conditions. No doses; none for men's health or most pregnancy issues. Toggle in Settings → Remedy finder. New `scripts/validate-data.js` checks all seed data before each release.
+
 ## [1.0.4] — 2026-12-19
 
 ### Added

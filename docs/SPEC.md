@@ -18,12 +18,13 @@ www/
   js/app.js             UI agent  (router, screens, invoicing, printing)
   data/medicines.js     DATA agent (window.SEED_MEDICINES)
   data/conditions.js    DATA agent (window.SEED_CONDITIONS)
+  data/conventional.js  DATA agent (window.SEED_CONVENTIONAL: OTC medicines + "when to see a doctor" per condition; no doses; checked by scripts/validate-data.js)
   vendor/qrcode.js      provided (kazuhiko qrcode-generator, global `qrcode(typeNumber, ecLevel)`)
   vendor/jsQR.js        provided (global `jsQR(Uint8ClampedArray, w, h)`)
   fonts/noto-nastaliq-urdu-arabic-{400,700}-normal.woff2   provided
 server.js, electron/, package.json, capacitor.config.json, .github/workflows, README.md   INTEGRATION agent
 ```
-Script load order in index.html: vendor/qrcode.js, vendor/jsQR.js, data/medicines.js, data/conditions.js,
+Script load order in index.html: vendor/qrcode.js, vendor/jsQR.js, data/medicines.js, data/conditions.js, data/conventional.js,
 js/i18n.js, js/db.js, js/qrsync.js, js/app.js. Plain `<script>` tags (not modules) so `file://` also works.
 
 ## Seed data format (DATA agent produces, UI agent consumes)

@@ -146,6 +146,8 @@ The apps aren't code-signed (that needs paid certificates), so your system asks 
 **🔎 Remedy finder**
 Type a symptom in English or Urdu (`fever`, `بخار`, `سر درد`) to see remedies traditionally used for it across **118 conditions**, with whether each is in stock.
 
+- **Pharmacy (English) medicines + when to see a doctor:** below the remedies, common over-the-counter medicines (no doses, with child / pregnancy cautions and an *In stock* badge) and warning signs for every condition, in English and Urdu. Can be turned off in Settings.
+
 **📦 Inventory**
 Potency, form, brand, pack size, batch, expiry, cost/sale price, rack, barcode, reorder level — plus low-stock and expiry alerts.
 
@@ -295,7 +297,7 @@ Add repository secrets (**Settings → Secrets and variables → Actions**): `AN
 
 ```
 www/                 the app (plain HTML/CSS/JS, offline, no build step)
-  data/              medicines.js (235 remedies) · conditions.js (118 conditions) — EN + UR
+  data/              medicines.js (235 remedies) · conditions.js (118 conditions) · conventional.js (OTC medicines + doctor advice) — EN + UR
   js/                db.js (IndexedDB) · i18n.js · qrsync.js · native.js (Android) · app.js
 server.js            zero-dependency localhost server  (npm start → 127.0.0.1:47811)
 electron/            desktop shell (Windows / macOS)

@@ -34,12 +34,7 @@ git fetch --tags --quiet origin
 
 say "Checking the code…"
 for f in www/js/*.js electron/*.js server.js scripts/*.js; do node --check "$f" || die "Syntax error in $f"; done
-node -e '
-  global.window = {}; require("./www/data/medicines.js"); require("./www/data/conditions.js");
-  const ids = new Set(window.SEED_MEDICINES.map(m => m.id));
-  const bad = window.SEED_CONDITIONS.flatMap(c => c.remedies.filter(r => !ids.has(r)));
-  if (bad.length) { console.error("Unknown remedy ids in conditions:", bad.join(", ")); process.exit(1); }
-' || die "Medicine data check failed"
+node scripts/validate-data.js || die "Medicine data check failed"
 
 # ---- 2. work out the new version ---------------------------------------------
 CUR="$(node -p "require('./package.json').version")"
