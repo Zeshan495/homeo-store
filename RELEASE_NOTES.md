@@ -1,12 +1,9 @@
-## ✨ What’s new in 1.0.1
+## ✨ What’s new in 1.0.2
 
-#### Fixed
-- **QR sync from a computer to an Android phone** now works reliably. Scanning uses the ZXing engine (bundled, offline), which reads blurry or low-resolution camera images that the old scanner missed, and is about 20× faster.
-- The phone camera now opens in HD with continuous focus, and the scanner adapts its framing to where the code is.
-
-#### Changed
-- QR codes are simpler and easier to scan by default. A new **QR size** option (Easy to scan / Standard / Dense) trades scan ease for fewer frames.
-- The QR code is shown larger on computers, with a **Full screen** button.
+#### Added
+- **Bigger medicine library: 315 remedies** (was 235): 38 more classical single remedies (e.g. Arum triphyllum, Corallium, Mercurius iodatus flavus/ruber, Picric acid, Tellurium, Lachnanthes, Chimaphila, Zincum valerianicum), 12 more mother tinctures (e.g. Brahmi/Bacopa, Ginkgo, Fucus, Phytolacca Berry, Cascara, Tribulus, Valeriana) and **all 38 Bach flower remedies**.
+- **Remedy finder: 218 conditions** (was 118) in English and Urdu, e.g. tinnitus, ringworm, uric acid, stage fright, altitude sickness, varicose veins, growing pains, sinus headache, tooth extraction, hot flushes, burnout.
+- More remedy suggestions for existing conditions (average 4.8 per condition).
 
 ## 📥 Download
 
