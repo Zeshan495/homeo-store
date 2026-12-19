@@ -1,9 +1,8 @@
-## ✨ What’s new in 1.0.2
+## ✨ What’s new in 1.0.3
 
 #### Added
-- **Bigger medicine library: 315 remedies** (was 235): 38 more classical single remedies (e.g. Arum triphyllum, Corallium, Mercurius iodatus flavus/ruber, Picric acid, Tellurium, Lachnanthes, Chimaphila, Zincum valerianicum), 12 more mother tinctures (e.g. Brahmi/Bacopa, Ginkgo, Fucus, Phytolacca Berry, Cascara, Tribulus, Valeriana) and **all 38 Bach flower remedies**.
-- **Remedy finder: 218 conditions** (was 118) in English and Urdu, e.g. tinnitus, ringworm, uric acid, stage fright, altitude sickness, varicose veins, growing pains, sinus headache, tooth extraction, hot flushes, burnout.
-- More remedy suggestions for existing conditions (average 4.8 per condition).
+- **Men's health** section in the remedy finder (229 conditions in total) (English and Urdu): premature ejaculation (سرعت انزال), nocturnal emissions (احتلام), erectile weakness, low desire, sexual weakness, jaryan (جریان), performance anxiety, low sperm count (supportive), testicle pain (see a doctor). Women's health adds low desire and vaginal dryness.
+- New medicines Caladium and Damiana Q; related traditional uses added to Selenium, Lycopodium, Phosphoric acid, Agnus castus and others.
 
 ## 📥 Download
 
