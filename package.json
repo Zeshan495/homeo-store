@@ -1,7 +1,7 @@
 {
   "name": "homeostore",
   "productName": "HomeoStore",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Offline homeopathic store manager: medicines (EN + Urdu), stock, invoicing, customers and QR sync between devices.",
   "main": "electron/main.js",
   "author": "HomeoStore",

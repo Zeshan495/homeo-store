@@ -1,8 +1,7 @@
-## ✨ What’s new in 1.0.3
+## ✨ What’s new in 1.0.4
 
 #### Added
-- **Men's health** section in the remedy finder (229 conditions in total) (English and Urdu): premature ejaculation (سرعت انزال), nocturnal emissions (احتلام), erectile weakness, low desire, sexual weakness, jaryan (جریان), performance anxiety, low sperm count (supportive), testicle pain (see a doctor). Women's health adds low desire and vaginal dryness.
-- New medicines Caladium and Damiana Q; related traditional uses added to Selenium, Lycopodium, Phosphoric acid, Agnus castus and others.
+- **Pregnancy & childbirth** section in the remedy finder (حمل اور زچگی, 20 conditions in English and Urdu): heartburn, constipation, piles, varicose veins, back pain, leg cramps, swollen feet, sleeplessness, anxiety, frequent urination and dark facial patches in pregnancy; soreness, afterpains, weakness, hair fall and low mood after delivery; sore nipples, hard painful breasts and low milk while breastfeeding. A red notice reminds users to check with a doctor or midwife and lists warning signs that need urgent care. Emergencies (bleeding, miscarriage, labour, breech, high blood pressure) are deliberately not listed.
 
 ## 📥 Download
 
