@@ -504,6 +504,8 @@ html[dir="rtl"] .hero-main .sprig { transform: scaleX(-1); }
 .soft-note > a:focus-visible, .soft-note-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .disclaimer { border-inline-start: 3px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: var(--r-sm); font-size: .88em; color: var(--ink-2); }
 .disclaimer .ur { margin-top: 4px; }
+.pregnancy-note { display: flex; gap: 10px; align-items: flex-start; border-inline-start-color: var(--danger); background: var(--danger-soft); color: var(--ink); margin: 4px 0 14px; }
+.pregnancy-note svg.i { color: var(--danger); flex: none; margin-top: 2px; }
 
 /* empty */
 .empty { text-align: center; padding: 40px 20px; color: var(--ink-3); }

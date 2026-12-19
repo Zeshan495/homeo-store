@@ -4,6 +4,9 @@ All notable changes to HomeoStore. Versions follow [Semantic Versioning](https:/
 
 ## [Unreleased]
 
+### Added
+- **Pregnancy & childbirth** section in the remedy finder (حمل اور زچگی, 20 conditions in English and Urdu): heartburn, constipation, piles, varicose veins, back pain, leg cramps, swollen feet, sleeplessness, anxiety, frequent urination and dark facial patches in pregnancy; soreness, afterpains, weakness, hair fall and low mood after delivery; sore nipples, hard painful breasts and low milk while breastfeeding. A red notice reminds users to check with a doctor or midwife and lists warning signs that need urgent care. Emergencies (bleeding, miscarriage, labour, breech, high blood pressure) are deliberately not listed.
+
 ## [1.0.3] — 2026-12-19
 
 ### Added

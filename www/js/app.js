@@ -712,6 +712,11 @@
     $('#med-add', root).addEventListener('click', function () { medicineForm(); });
   };
 
+  function pregnancyNoteHTML() {
+    return '<div class="disclaimer pregnancy-note" role="note">' + icon('alert', 'sm') + '<div><div class="en">' + esc(I18N.dict.en.pregnancyNote) + '</div><div class="ur" lang="ur">' + esc(I18N.dict.ur.pregnancyNote) + '</div></div></div>';
+  }
+  var PREGNANCY_GROUP = 'Pregnancy & Childbirth';
+
   function disclaimerHTML() {
     return '<div class="disclaimer" role="note"><div class="en">' + esc(I18N.dict.en.disclaimer) + '</div><div class="ur" lang="ur">' + esc(I18N.dict.ur.disclaimer) + '</div></div>';
   }
@@ -854,6 +859,7 @@
         out.innerHTML =
           '<div class="chips group-chips" role="group" aria-label="' + esc(t('browseByGroup')) + '"><button class="chip" type="button" data-group="" aria-pressed="' + (!st.group) + '">' + esc(t('all')) + '</button>' +
           groups.map(function (g) { return '<button class="chip" type="button" data-group="' + esc(g) + '" aria-pressed="' + (st.group === g) + '">' + esc(t('grp_' + g) || g) + '</button>'; }).join('') + '</div>' +
+          (st.group === PREGNANCY_GROUP ? pregnancyNoteHTML() : '') +
           '<div class="chips">' + gl.map(function (c) {
             return '<button class="chip" type="button" data-cond="' + esc(c.id) + '"><span class="en">' + esc(c.en) + '</span> <span class="ur" lang="ur" style="line-height:1.6">' + esc(c.ur) + '</span></button>';
           }).join('') + '</div>';
@@ -871,6 +877,7 @@
         html += '<section class="cond-block"><div class="cond-title"><h2 class="en">' + esc(c.en) + '</h2><span class="ur" lang="ur">' + esc(c.ur) + '</span><span class="badge">' + esc(t('grp_' + c.group) || c.group) + '</span></div>' +
           '<div class="panel flush">' + meds.map(function (m) { return remedyRow(m, exact.length ? '' : q); }).join('') + '</div></section>';
       });
+      if (matchedConds.slice(0, 8).some(function (c) { return c.group === PREGNANCY_GROUP; })) html = pregnancyNoteHTML() + html;
       var others = S.meds.filter(function (m) { return !shown[m.id] && matchesAll(m._hay, nq); }).slice(0, 40);
       if (others.length) {
         html += '<section class="cond-block"><div class="cond-title"><h2>' + esc(matchedConds.length ? t('alsoMentioned') : t('remediesMentioning', { q: q })) + '</h2></div><div class="panel flush">' +
