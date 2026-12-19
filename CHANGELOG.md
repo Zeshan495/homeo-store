@@ -4,6 +4,10 @@ All notable changes to HomeoStore. Versions follow [Semantic Versioning](https:/
 
 ## [Unreleased]
 
+### Added
+- **Men's health** section in the remedy finder (229 conditions in total) (English and Urdu): premature ejaculation (سرعت انزال), nocturnal emissions (احتلام), erectile weakness, low desire, sexual weakness, jaryan (جریان), performance anxiety, low sperm count (supportive), testicle pain (see a doctor). Women's health adds low desire and vaginal dryness.
+- New medicines Caladium and Damiana Q; related traditional uses added to Selenium, Lycopodium, Phosphoric acid, Agnus castus and others.
+
 ## [1.0.2] — 2026-12-19
 
 ### Added

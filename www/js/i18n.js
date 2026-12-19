@@ -42,7 +42,7 @@
     noRemedyFound: 'Nothing found for “{q}”', noRemedyHint: 'Try one simple word, such as “cough”, “pain” or “نیند”.',
     'grp_General': 'General', 'grp_Head & Mind': 'Head & mind', 'grp_Eyes/Ear/Nose/Throat': 'Eyes, ear, nose, throat', 'grp_Respiratory': 'Respiratory',
     'grp_Digestive': 'Digestive', 'grp_Urinary': 'Urinary', 'grp_Skin & Hair': 'Skin & hair', 'grp_Joints & Muscles': 'Joints & muscles',
-    "grp_Women's Health": "Women's health", 'grp_Children': 'Children', 'grp_Injuries & First Aid': 'Injuries & first aid', 'grp_Sleep & Nerves': 'Sleep & nerves',
+    "grp_Women's Health": "Women's health", 'grp_Children': 'Children', 'grp_Injuries & First Aid': 'Injuries & first aid', 'grp_Sleep & Nerves': 'Sleep & nerves', "grp_Men's Health": "Men's health",
 
     searchProducts: 'Search products', searchProductsPh: 'Search name, potency, brand, barcode', allForms: 'All forms', allBrands: 'All brands',
     inv_all: 'All', inv_low: 'Low stock', inv_expiring: 'Expiring in 90 days', inv_out: 'Out of stock', items: 'Items', unitsInStock: 'Units in stock',
@@ -174,7 +174,7 @@
     noRemedyFound: '“{q}” کے لیے کچھ نہیں ملا', noRemedyHint: 'ایک آسان لفظ آزمائیں، جیسے “کھانسی”، “درد” یا “cough”۔',
     'grp_General': 'عمومی', 'grp_Head & Mind': 'سر اور ذہن', 'grp_Eyes/Ear/Nose/Throat': 'آنکھ، کان، ناک، گلا', 'grp_Respiratory': 'نظامِ تنفس',
     'grp_Digestive': 'نظامِ ہاضمہ', 'grp_Urinary': 'پیشاب کی نالی', 'grp_Skin & Hair': 'جلد اور بال', 'grp_Joints & Muscles': 'جوڑ اور پٹھے',
-    "grp_Women's Health": 'خواتین کی صحت', 'grp_Children': 'بچے', 'grp_Injuries & First Aid': 'چوٹ اور ابتدائی طبی امداد', 'grp_Sleep & Nerves': 'نیند اور اعصاب',
+    "grp_Women's Health": 'خواتین کی صحت', 'grp_Children': 'بچے', 'grp_Injuries & First Aid': 'چوٹ اور ابتدائی طبی امداد', 'grp_Sleep & Nerves': 'نیند اور اعصاب', "grp_Men's Health": 'مردانہ صحت',
 
     searchProducts: 'پراڈکٹ تلاش کریں', searchProductsPh: 'نام، پوٹینسی، برانڈ یا بارکوڈ', allForms: 'تمام اقسام', allBrands: 'تمام برانڈز',
     inv_all: 'سب', inv_low: 'کم اسٹاک', inv_expiring: '90 دن میں میعاد ختم', inv_out: 'ختم شدہ', items: 'اشیاء', unitsInStock: 'اسٹاک میں تعداد',
