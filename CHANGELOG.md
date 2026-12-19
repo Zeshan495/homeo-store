@@ -4,6 +4,14 @@ All notable changes to HomeoStore. Versions follow [Semantic Versioning](https:/
 
 ## [Unreleased]
 
+### Fixed
+- **QR sync from a computer to an Android phone** now works reliably. Scanning uses the ZXing engine (bundled, offline), which reads blurry or low-resolution camera images that the old scanner missed, and is about 20× faster.
+- The phone camera now opens in HD with continuous focus, and the scanner adapts its framing to where the code is.
+
+### Changed
+- QR codes are simpler and easier to scan by default. A new **QR size** option (Easy to scan / Standard / Dense) trades scan ease for fewer frames.
+- The QR code is shown larger on computers, with a **Full screen** button.
+
 ## [1.0.0] — 2026-12-18
 
 ### Added

@@ -330,6 +330,10 @@ docs/                SPEC.md · screenshots/
 > **Medical disclaimer.** Remedy suggestions are traditional homeopathic indications for reference only and are not a substitute for advice from a qualified doctor.
 > <br>روایتی ہومیوپیتھک استعمالات صرف معلومات کے لیے ہیں — یہ کسی مستند ڈاکٹر کے مشورے کا متبادل نہیں۔
 
+### Third-party components
+
+[jsQR](https://github.com/cozmo/jsQR) (Apache-2.0), [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) / [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) (MIT / Apache-2.0), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), [Noto Nastaliq Urdu](https://fonts.google.com/noto/specimen/Noto+Nastaliq+Urdu) (OFL).
+
 <div align="center">
 
 **[MIT License](LICENSE)** · Made for homeopathic stores in Pakistan 🇵🇰 · [Changelog](CHANGELOG.md)

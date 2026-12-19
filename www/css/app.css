@@ -673,7 +673,11 @@ html[data-theme="dark"] .toast.err { color: #2a0d0b; }
 /* ---------------- sync ---------------- */
 .qr-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .qr-box { background: #fff; padding: 0; border-radius: 12px; box-shadow: var(--shadow-1); line-height: 0; border: 1px solid var(--line); }
-.qr-box canvas { width: min(78vw, 400px); height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: 12px; display: block; }
+.qr-box canvas { width: min(88vw, 64vh, 620px); height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: 12px; display: block; }
+.qr-box:fullscreen { display: grid; place-items: center; background: #fff; border-radius: 0; }
+.qr-box:fullscreen canvas { width: min(96vw, 96vh); border-radius: 0; }
+.qr-box.qr-big { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #fff; border-radius: 0; }
+.qr-box.qr-big canvas { width: min(96vw, 96vh); }
 .qr-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .frame-counter { font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-weight: 600; }
 .scan-video-wrap { position: relative; width: min(100%, 440px); aspect-ratio: 1; background: #000; border-radius: 14px; overflow: hidden; margin: 0 auto; }

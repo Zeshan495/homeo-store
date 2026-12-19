@@ -3,10 +3,12 @@
  */
 (function () {
   'use strict';
-  // ~1000 per SPEC; 900 keeps frames at QR version <=21, which phone cameras read reliably
+  // Characters per QR frame. Smaller = simpler codes that phone cameras read from a laptop screen
+  // even at low camera resolution; more frames per loop. The receiver accepts any size.
+  var DENSITIES = [{ id: 'easy', chunk: 280, k: 'densEasy' }, { id: 'normal', chunk: 450, k: 'densNormal' }, { id: 'dense', chunk: 800, k: 'densDense' }];
   // (jsQR also fails on version 23 symbols, see renderFrame).
-  var CHUNK = 900;
-  var SPEEDS = [{ ms: 250, k: 'speedFast' }, { ms: 350, k: 'speedNormal' }, { ms: 600, k: 'speedSlow' }, { ms: 1000, k: 'speedVerySlow' }];
+  var CHUNK = 280;
+  var SPEEDS = [{ ms: 300, k: 'speedFast' }, { ms: 450, k: 'speedNormal' }, { ms: 700, k: 'speedSlow' }, { ms: 1100, k: 'speedVerySlow' }];
 
   function T(k, v) { return window.I18N ? I18N.t(k, v) : k; }
   function esc(s) { return window.UI ? UI.esc(s) : String(s); }
@@ -39,7 +41,8 @@
     return s;
   }
 
-  async function encodePayload(payload) {
+  async function encodePayload(payload, chunkSize) {
+    var CH = Math.max(100, Math.min(900, Number(chunkSize) || CHUNK));
     var json = JSON.stringify(payload);
     var c = 'n', b64;
     if (typeof CompressionStream === 'function') {
@@ -47,9 +50,9 @@
     }
     if (!b64) b64 = bytesToB64(new TextEncoder().encode(json));
     var sid = randomSid();
-    var n = Math.max(1, Math.ceil(b64.length / CHUNK));
+    var n = Math.max(1, Math.ceil(b64.length / CH));
     var frames = [];
-    for (var i = 0; i < n; i++) frames.push('HS1|' + sid + '|' + (i + 1) + '|' + n + '|' + c + '|' + b64.slice(i * CHUNK, (i + 1) * CHUNK));
+    for (var i = 0; i < n; i++) frames.push('HS1|' + sid + '|' + (i + 1) + '|' + n + '|' + c + '|' + b64.slice(i * CH, (i + 1) * CH));
     return { sid: sid, frames: frames, compressed: c === 'g', jsonBytes: new TextEncoder().encode(json).length, b64Length: b64.length };
   }
 
@@ -86,7 +89,7 @@
     var count = qr.getModuleCount();
     var quiet = 4;
     var total = count + quiet * 2;
-    var cell = Math.max(3, Math.floor(820 / total));
+    var cell = Math.max(4, Math.floor(1000 / total));
     var size = total * cell;
     if (canvas.width !== size) { canvas.width = size; canvas.height = size; }
     var ctx = canvas.getContext('2d');
@@ -101,9 +104,38 @@
     return count;
   }
 
+  /* ---------------- QR decoding ----------------
+   * ZXing (zxing-cpp compiled to WebAssembly, bundled in vendor/zxing) is far more tolerant of
+   * blur, glare and low camera resolution than jsQR, and ~20x faster. jsQR stays as a fallback. */
+  var zxReady = null;
+  function loadZX() {
+    if (!zxReady) {
+      zxReady = (async function () {
+        if (!window.ZXingWASM || typeof WebAssembly !== 'object') return false;
+        var res = await fetch('vendor/zxing/zxing_reader.wasm');
+        if (!res.ok) return false;
+        var buf = await res.arrayBuffer();
+        await window.ZXingWASM.prepareZXingModule({ overrides: { wasmBinary: buf }, fireImmediately: true });
+        return true;
+      })().catch(function (e) { console.warn('ZXing unavailable, using jsQR', e); return false; });
+    }
+    return zxReady;
+  }
+  async function decodeImageData(id, thorough) {
+    if (await loadZX()) {
+      try {
+        var r = await window.ZXingWASM.readBarcodes(id, { formats: ['QRCode'], tryHarder: true, tryInvert: !!thorough, maxNumberOfSymbols: 1 });
+        if (r && r.length && r[0].isValid && r[0].text) return r[0].text;
+      } catch (e) { /* fall through to jsQR */ }
+      if (!thorough) return null;
+    }
+    var code = jsQR(id.data, id.width, id.height, { inversionAttempts: thorough ? 'attemptBoth' : 'dontInvert' });
+    return code && code.data ? code.data : null;
+  }
+
   /* ---------------- state ---------------- */
   var root = null;
-  var sender = { frames: [], idx: 0, timer: null, playing: true, speed: 350, exportedAt: 0 };
+  var sender = { frames: [], idx: 0, timer: null, playing: true, speed: 450, exportedAt: 0, density: 'easy', payload: null };
   var recv = null;            // { sid, n, c, chunks: {}, got }
   var cam = { stream: null, raf: 0, canvas: null, ctx: null, video: null };
   var pending = null;         // { payload, stats, source }
@@ -114,6 +146,8 @@
   function stopCamera() {
     if (cam.raf) cancelAnimationFrame(cam.raf);
     cam.raf = 0;
+    if (cam.vfc && cam.video && cam.video.cancelVideoFrameCallback) { try { cam.video.cancelVideoFrameCallback(cam.vfc); } catch (e) {} }
+    cam.vfc = 0;
     if (cam.stream) cam.stream.getTracks().forEach(function (tr) { tr.stop(); });
     cam.stream = null;
     if (cam.video) cam.video.srcObject = null;
@@ -225,13 +259,20 @@
         var count = 0;
         Object.keys(payload.stores).forEach(function (k) { count += payload.stores[k].length; });
         if (!count) { $('#qs-info', body).textContent = T('nothingToSend'); btn.disabled = false; return; }
-        var enc = await encodePayload(payload);
-        sender.frames = enc.frames; sender.idx = 0; sender.playing = true; sender.exportedAt = payload.exportedAt;
-        $('#qs-info', body).textContent = T('qrStats', { records: count, kb: (enc.jsonBytes / 1024).toFixed(1), n: enc.frames.length }) + (enc.compressed ? '' : ' ' + T('uncompressed'));
-        showStage(enc.frames.length > 80);
+        sender.payload = payload; sender.count = count;
+        await encodeAndShow();
       } catch (e) { console.error(e); toastSafe(e.message || String(e), 'error'); }
       btn.disabled = false;
     });
+  }
+
+  async function encodeAndShow() {
+    var d = DENSITIES.filter(function (x) { return x.id === sender.density; })[0] || DENSITIES[0];
+    var enc = await encodePayload(sender.payload, d.chunk);
+    sender.frames = enc.frames; sender.idx = 0; sender.playing = true; sender.exportedAt = sender.payload.exportedAt;
+    var info = $('#qs-info');
+    if (info) info.textContent = T('qrStats', { records: sender.count, kb: (enc.jsonBytes / 1024).toFixed(1), n: enc.frames.length }) + (enc.compressed ? '' : ' ' + T('uncompressed'));
+    showStage(enc.frames.length > 150);
   }
 
   function showStage(tooBig) {
@@ -248,6 +289,9 @@
           '<button class="btn icon" type="button" id="qs-next" aria-label="' + esc(T('nextFrame')) + '">' + icon('next', 'flip') + '</button>' +
           '<label class="sr-only" for="qs-speed">' + esc(T('speed')) + '</label>' +
           '<select class="input" id="qs-speed" style="width:auto">' + SPEEDS.map(function (s) { return '<option value="' + s.ms + '"' + (s.ms === sender.speed ? ' selected' : '') + '>' + esc(T(s.k)) + '</option>'; }).join('') + '</select>' +
+          '<label class="sr-only" for="qs-density">' + esc(T('density')) + '</label>' +
+          '<select class="input" id="qs-density" style="width:auto">' + DENSITIES.map(function (d) { return '<option value="' + d.id + '"' + (d.id === sender.density ? ' selected' : '') + '>' + esc(T(d.k)) + '</option>'; }).join('') + '</select>' +
+          '<button class="btn" type="button" id="qs-full">' + esc(T('fullScreen')) + '</button>' +
         '</div>' +
         '<p class="small muted" style="text-align:center;max-width:52ch">' + esc(T('qrHowTo')) + '</p>' +
         '<button class="btn" type="button" id="qs-done">' + icon('check', 'sm') + esc(T('markSynced')) + '</button>' +
@@ -269,6 +313,13 @@
     $('#qs-prev').addEventListener('click', function () { sender.playing = false; playBtn(); start(); sender.idx = (sender.idx - 1 + sender.frames.length) % sender.frames.length; draw(); });
     $('#qs-next').addEventListener('click', function () { sender.playing = false; playBtn(); start(); sender.idx = (sender.idx + 1) % sender.frames.length; draw(); });
     $('#qs-speed').addEventListener('change', function (e) { sender.speed = +e.target.value; start(); });
+    $('#qs-density').addEventListener('change', function (e) { sender.density = e.target.value; stopSender(); encodeAndShow(); });
+    $('#qs-full').addEventListener('click', function () {
+      var box = $('.qr-box');
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (box && box.requestFullscreen) box.requestFullscreen().catch(function () { box.classList.toggle('qr-big'); });
+      else if (box) box.classList.toggle('qr-big');
+    });
     $('#qs-done').addEventListener('click', async function () {
       await DB.setSetting('lastSyncAt', sender.exportedAt || Date.now());
       toastSafe(T('markedSynced'));
@@ -293,6 +344,7 @@
         '<p class="small muted" style="margin-top:12px">' + esc(T('receiveHint')) + '</p>' +
       '</section>';
     cam.video = $('#qr-video', body);
+    loadZX();
     drawRecvGrid();
     $('#qr-cam', body).addEventListener('click', startCamera);
     $('#qr-stop', body).addEventListener('click', function () { stopCamera(); $('#qr-videowrap').hidden = true; $('#qr-stop').hidden = true; $('#qr-cam').hidden = false; });
@@ -319,7 +371,19 @@
     if (!window.isSecureContext) { showRecvError(T('errInsecure')); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showRecvError(T('errNoCamera')); return; }
     try {
-      cam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      try {
+        cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      } catch (e1) {
+        if (e1 && (e1.name === 'NotAllowedError' || e1.name === 'SecurityError')) throw e1;
+        cam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      }
+      try {
+        var track = cam.stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+        var adv = {};
+        if (caps.focusMode && caps.focusMode.indexOf('continuous') >= 0) adv.focusMode = 'continuous';
+        if (caps.exposureMode && caps.exposureMode.indexOf('continuous') >= 0) adv.exposureMode = 'continuous';
+        if (Object.keys(adv).length) await track.applyConstraints({ advanced: [adv] });
+      } catch (e2) { /* optional */ }
     } catch (e) {
       var n = e && e.name;
       showRecvError(n === 'NotAllowedError' || n === 'SecurityError' ? T('errCamDenied') : n === 'NotFoundError' || n === 'OverconstrainedError' ? T('errNoCamera') : T('errCamGeneric') + ' ' + (e.message || n || ''));
@@ -333,20 +397,61 @@
     cam.canvas = cam.canvas || document.createElement('canvas');
     cam.ctx = cam.ctx || cam.canvas.getContext('2d', { willReadFrequently: true });
     var busy = false;
+    // Framings to try: [share of the shorter side to crop from the centre (0 = whole frame), max decode size].
+    // jsQR is sensitive to framing, so the scanner sticks with whichever framing last worked and
+    // only moves to the next one after a few misses.
+    var CONFIGS = [[0, 1280], [0.7, 900], [0, 800], [0.5, 700]];
+    var cfg = 0, misses = 0;
+    cam.stats = { tries: 0, hits: CONFIGS.map(function () { return 0; }), t0: Date.now() };
+    var detector = null;
+    try {
+      if ('BarcodeDetector' in window && (await window.BarcodeDetector.getSupportedFormats()).indexOf('qr_code') >= 0) detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+    } catch (e3) { detector = null; }
+    function handle(text) {
+      busy = true;
+      acceptFrame(text).then(function () { busy = false; }, function () { busy = false; });
+    }
+    async function scanFrame(vw, vh) {
+      var c = CONFIGS[cfg], sx, sy, sw, sh, w, h, k;
+      if (c[0]) {
+        var side = Math.round(Math.min(vw, vh) * c[0]);
+        sx = Math.round((vw - side) / 2); sy = Math.round((vh - side) / 2); sw = sh = side;
+        k = Math.min(1, c[1] / side); w = h = Math.round(side * k);
+      } else {
+        sx = 0; sy = 0; sw = vw; sh = vh;
+        k = Math.min(1, c[1] / Math.max(vw, vh)); w = Math.round(vw * k); h = Math.round(vh * k);
+      }
+      if (cam.canvas.width !== w || cam.canvas.height !== h) { cam.canvas.width = w; cam.canvas.height = h; }
+      cam.ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
+      var text = await decodeImageData(cam.ctx.getImageData(0, 0, w, h), false);
+      cam.stats.tries++;
+      if (text && parseFrame(text)) { cam.stats.hits[cfg]++; misses = 0; return text; }
+      if (++misses >= 2) { cfg = (cfg + 1) % CONFIGS.length; misses = 0; }
+      return null;
+    }
+    async function scanOnce() {
+      if (!cam.stream) return;
+      if (busy || v.readyState < 2 || !v.videoWidth) return;
+      busy = true;
+      var text = null;
+      try {
+        if (detector) {
+          var found = await detector.detect(v);
+          for (var i = 0; found && i < found.length; i++) if (parseFrame(found[i].rawValue)) { text = found[i].rawValue; break; }
+          if (!text) text = await scanFrame(v.videoWidth, v.videoHeight); // fall back if the detector sees nothing
+        } else {
+          text = await scanFrame(v.videoWidth, v.videoHeight);
+        }
+      } catch (e4) { text = null; }
+      busy = false;
+      if (text) handle(text);
+    }
+    // Scan once per new camera frame when the browser supports it, otherwise once per screen refresh.
+    var useVfc = typeof v.requestVideoFrameCallback === 'function';
     function tick() {
       if (!cam.stream) return;
-      cam.raf = requestAnimationFrame(tick);
-      if (busy || v.readyState < 2 || !v.videoWidth) return;
-      var scale = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
-      var w = Math.round(v.videoWidth * scale), h = Math.round(v.videoHeight * scale);
-      if (cam.canvas.width !== w) { cam.canvas.width = w; cam.canvas.height = h; }
-      cam.ctx.drawImage(v, 0, 0, w, h);
-      var img = cam.ctx.getImageData(0, 0, w, h);
-      var code = jsQR(img.data, w, h, { inversionAttempts: 'dontInvert' });
-      if (code && code.data) {
-        busy = true;
-        acceptFrame(code.data).then(function () { busy = false; }, function () { busy = false; });
-      }
+      if (useVfc) cam.vfc = v.requestVideoFrameCallback(tick); else cam.raf = requestAnimationFrame(tick);
+      scanOnce();
     }
     tick();
   }
@@ -357,7 +462,7 @@
       var img = new Image();
       img.onload = function () {
         var tries = [1, 0.5, 2];
-        var out = null;
+        var out = null, candidates = [];
         for (var k = 0; k < tries.length && !out; k++) {
           var sc = Math.min(tries[k], 2000 / Math.max(img.naturalWidth, img.naturalHeight));
           var w = Math.max(1, Math.round(img.naturalWidth * sc)), h = Math.max(1, Math.round(img.naturalHeight * sc));
@@ -365,11 +470,13 @@
           var ctx = c.getContext('2d', { willReadFrequently: true });
           ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
-          var code = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
-          if (code && code.data) out = code.data;
+          candidates.push(ctx.getImageData(0, 0, w, h));
         }
         URL.revokeObjectURL(url);
-        resolve(out);
+        (async function () {
+          for (var j = 0; j < candidates.length && !out; j++) out = await decodeImageData(candidates[j], true);
+          resolve(out);
+        })();
       };
       img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
       img.src = url;
@@ -461,6 +568,7 @@
 
   window.QRSync = {
     CHUNK: CHUNK,
+    DENSITIES: DENSITIES,
     encodePayload: encodePayload,
     decodeChunks: decodeChunks,
     parseFrame: parseFrame,
@@ -471,6 +579,9 @@
     _acceptFrame: acceptFrame,
     _sender: sender,
     get _recv() { return recv; },
+    get _camStats() { return cam.stats; },
+    _decode: decodeImageData,
+    _zxReady: loadZX,
     get _pending() { return pending; }
   };
 })();
